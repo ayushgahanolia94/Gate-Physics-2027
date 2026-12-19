@@ -379,12 +379,12 @@
         <div class="grid g2">
           <div class="card">
             <div class="section-title" style="margin-bottom:14px;"><h1 style="font-size:20px;">Today's Focus</h1></div>
-            <div class="day-num">DAY 1 · Mathematical Physics</div>
-            <div class="day-topic">Linear Algebra: Vector Spaces & Eigenvalues</div>
-            <div class="day-sub">Subspaces, basis, dimension, Av=λv, symmetric matrices</div>
+            <div class="day-num">DAY 1 · Measurements & Error Analysis</div>
+            <div class="day-topic">Units, dimensions, least count, significant figures</div>
+            <div class="day-sub">Error propagation, 2-probe/4-probe, lock-in amplifier — NEW section</div>
             <div class="chip-row">
               <span class="chip cyan">10 problems</span>
-              <span class="chip gold">5 PYQs</span>
+              <span class="chip gold">4 PYQs</span>
               <span class="chip green">30 min revision</span>
               <span class="chip">1 h aptitude</span>
             </div>
@@ -393,10 +393,12 @@
           <div class="card">
             <div class="section-title" style="margin-bottom:14px;"><h1 style="font-size:20px;">Subject Coverage</h1></div>
             <div style="display:grid;gap:12px;">
-              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Mathematical Physics</span><span style="color:var(--cyan);">5%</span></div><div class="bar"><span style="width:5%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Measurements & Error</span><span style="color:var(--cyan);">5%</span></div><div class="bar"><span style="width:5%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Mathematical Physics</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
               <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Quantum Mechanics</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
               <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Electromagnetic Theory</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
-              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Thermo & Stat</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Optical Physics</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Nuclear & Particle</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
             </div>
           </div>
         </div>
@@ -405,10 +407,10 @@
           <div class="card gold">
             <div class="section-title" style="margin-bottom:10px;"><h1 style="font-size:20px;">Upcoming Milestones</h1></div>
             <table>
-              <tr><td style="color:var(--muted);">Day 5</td><td>Linear Algebra complete · 70% accuracy check</td></tr>
-              <tr><td style="color:var(--muted);">Day 20</td><td>Math + QM complete (heaviest stretch done)</td></tr>
-              <tr><td style="color:var(--muted);">Day 22</td><td>Mock 1 — diagnostic</td></tr>
-              <tr><td style="color:var(--muted);">Day 50</td><td>Syllabus complete · 3 mocks done</td></tr>
+              <tr><td style="color:var(--muted);">Day 11</td><td>Measurements + Math complete · 70% accuracy check</td></tr>
+              <tr><td style="color:var(--muted);">Day 28</td><td>Thermo/Stat + QM complete (heaviest stretch done)</td></tr>
+              <tr><td style="color:var(--muted);">Day 40</td><td>EM + Solid State complete</td></tr>
+              <tr><td style="color:var(--muted);">Day 56</td><td>Syllabus complete (11 sections) · Mock 1</td></tr>
             </table>
           </div>
           <div class="card">
@@ -427,10 +429,11 @@
         <div class="section-title"><div><div class="eyebrow">Roadmap</div><h1>64-Day Study Plan</h1></div><span class="sub">Day-by-day · GATE-weightage driven</span></div>
         <div class="tabs" id="planTabs">
           <button class="tab active" data-p="1" onclick="filterPlan('all',this)">All</button>
-          <button class="tab" data-p="2" onclick="filterPlan('math',this)">Math</button>
-          <button class="tab" data-p="3" onclick="filterPlan('cm',this)">CM</button>
-          <button class="tab" data-p="4" onclick="filterPlan('qm',this)">QM</button>
-          <button class="tab" data-p="5" onclick="filterPlan('other',this)">Others</button>
+          <button class="tab" data-p="2" onclick="filterPlan('measurements',this)">Measurements</button>
+          <button class="tab" data-p="3" onclick="filterPlan('math',this)">Math</button>
+          <button class="tab" data-p="4" onclick="filterPlan('cm',this)">CM</button>
+          <button class="tab" data-p="5" onclick="filterPlan('qm',this)">QM</button>
+          <button class="tab" data-p="6" onclick="filterPlan('other',this)">Others</button>
         </div>
         <div class="grid g2" id="planGrid"></div>
       </div>
@@ -641,64 +644,76 @@
 <script>
 /* ===== DATA ===== */
 const DAYS = [
-  {d:1,sub:"Math",topic:"Linear Algebra: Vector Spaces & Eigenvalues",detail:"Subspaces, basis, dimension, Av=λv, symmetric matrices",prob:"10 MS + 5 PYQ",rev:"30 min eigenvalue formulas",cls:"math"},
-  {d:2,sub:"Math",topic:"Linear Algebra: Characteristic equation & diagonalization",detail:"Char. polynomial, eigenvector computation, P⁻¹AP=D",prob:"10 MS + 5 PYQ",rev:"30 min char. polynomial",cls:"math"},
-  {d:3,sub:"Math",topic:"Symmetric/Hermitian matrices & spectral theorem",detail:"Orthogonal/unitary diagonalization, quadratic forms",prob:"10 MS + 5 PYQ",rev:"30 min spectral theorem",cls:"math"},
-  {d:4,sub:"Math",topic:"Cayley–Hamilton theorem",detail:"Minimal polynomial, Aⁿ via CH, inverse via CH",prob:"10 MS + 5 PYQ",rev:"30 min CH + applications",cls:"math"},
-  {d:5,sub:"Math",topic:"Linear Algebra PYQ set + mixed problems",detail:"Simultaneous diagonalization, commutators, rapid MCQ",prob:"15 PYQ + 5 MS",rev:"30 min full formula sheet",cls:"math"},
-  {d:6,sub:"Math+CM",topic:"First-order ODEs + Lagrangian formulation",detail:"Separable/exact/Bernoulli; constraints, D'Alembert",prob:"6+3 PYQ, 3 CM systems",rev:"30 min ODE + E-L form",cls:"cm"},
-  {d:7,sub:"Math+CM",topic:"Second-order ODEs + Euler–Lagrange",detail:"Wronskian, variation of params; harmonic osc, Kepler",prob:"6+3 PYQ, 3 CM systems",rev:"30 min Wronskian",cls:"cm"},
-  {d:8,sub:"Math+CM",topic:"Series solution & special functions + Cyclic coords",detail:"Frobenius, Bessel, Legendre; conserved momenta",prob:"6+3 PYQ, 4 CM systems",rev:"30 min Bessel/Legendre",cls:"cm"},
-  {d:9,sub:"Math+CM",topic:"PDEs Part 1 + Hamiltonian formulation",detail:"Wave/heat/Laplace, separation; Legendre transform",prob:"6+3 PYQ, 8 CM problems",rev:"30 min PDE + Hamilton",cls:"cm"},
-  {d:10,sub:"Math+CM",topic:"PDEs Part 2 + Poisson brackets & canonical trans.",detail:"Characteristics, classification; generating functions",prob:"6+5 PYQ, 8 CM problems",rev:"30 min brackets",cls:"cm"},
-  {d:11,sub:"Math+CM",topic:"Fourier Series + Hamilton–Jacobi",detail:"Orthogonality, half-range; action–angle variables",prob:"8+4 PYQ, 9 CM problems",rev:"30 min Fourier coeffs",cls:"cm"},
-  {d:12,sub:"Math+CM",topic:"Fourier complex form + Small oscillations",detail:"Parseval; normal modes, coupled oscillators",prob:"8+4 PYQ, 15 CM problems",rev:"30 min Parseval",cls:"cm"},
-  {d:13,sub:"Math+QM",topic:"Fourier Transforms + QM Foundation",detail:"Convolution, Dirac delta; Schrödinger eqn, Born",prob:"8+4 PYQ, 10 QM problems",rev:"30 min FT pairs",cls:"qm"},
-  {d:14,sub:"Math+QM",topic:"Laplace Transforms + Operators",detail:"Initial/final value; Hermitian operators, expectation",prob:"8+4 PYQ, 10 QM problems",rev:"30 min Laplace table",cls:"qm"},
-  {d:15,sub:"Math+QM",topic:"Laplace Applications + Uncertainty",detail:"Solve ODEs via Laplace; ΔxΔp≥ħ/2, Ehrenfest",prob:"8+6 PYQ, 10 QM problems",rev:"30 min uncertainty",cls:"qm"},
-  {d:16,sub:"Math+QM",topic:"Complex Analysis + Perturbation theory",detail:"Cauchy–Riemann; time-independent perturbation",prob:"10+5 PYQ, 13 QM problems",rev:"30 min CR + 1st order",cls:"qm"},
-  {d:17,sub:"Math+QM",topic:"Cauchy integral + Degenerate perturbation",detail:"Taylor/Laurent, singularities; degeneracy lifting",prob:"10+5 PYQ, 13 QM problems",rev:"30 min Cauchy formula",cls:"qm"},
-  {d:18,sub:"Math+QM",topic:"Residues + Time-dependent perturbation",detail:"Residue theorem; Fermi's golden rule",prob:"10+5 PYQ, 14 QM problems",rev:"30 min residues",cls:"qm"},
-  {d:19,sub:"Math+QM",topic:"Contour integration + Angular momentum",detail:"Jordan's lemma; raising/lowering, Pauli matrices",prob:"10+5 PYQ, 17 QM problems",rev:"30 min Jordan's lemma",cls:"qm"},
-  {d:20,sub:"Math+QM",topic:"Complex PYQ set + Hydrogen atom",detail:"Contour mixed; radial eqn, Zeeman effect",prob:"10+10 PYQ, 18 QM problems",rev:"30 min Eₙ=−13.6/n²",cls:"qm"},
-  {d:21,sub:"EM",topic:"Electrostatics: Boundary value problems",detail:"Gauss, Poisson/Laplace, method of images, BC on E,D",prob:"10 Griffiths + 5 PYQ",rev:"30 min BC + images",cls:"other"},
-  {d:23,sub:"EM",topic:"Magnetostatics & boundary conditions",detail:"Biot–Savart, Ampere, vector potential, BC on B,H",prob:"10 Griffiths + 5 PYQ",rev:"30 min Ampere results",cls:"other"},
-  {d:24,sub:"EM",topic:"Maxwell's equations",detail:"Integral/differential, displacement current, gauges",prob:"10 Griffiths + 5 PYQ",rev:"30 min Maxwell all forms",cls:"other"},
-  {d:25,sub:"EM",topic:"Plane waves",detail:"Polarization, Poynting, Fresnel coefficients",prob:"10 Griffiths + 5 PYQ",rev:"30 min Poynting/Fresnel",cls:"other"},
-  {d:26,sub:"EM",topic:"Waves in media & waveguides intro",detail:"Skin depth, dispersion, TE/TM cutoff",prob:"10 Griffiths + 5 PYQ",rev:"30 min skin depth",cls:"other"},
-  {d:27,sub:"EM",topic:"Waveguides & cavities",detail:"TE/TM modes, resonant freq, Q-factor",prob:"12 Griffiths + 6 PYQ",rev:"30 min mode condition",cls:"other"},
-  {d:28,sub:"EM",topic:"Radiation (end EM)",detail:"Retarded potentials, dipole radiation, Larmor",prob:"13 Griffiths + 7 PYQ",rev:"30 min Larmor",cls:"other"},
-  {d:29,sub:"Thermo",topic:"Laws of thermodynamics",detail:"Zeroth/first/second, entropy, Carnot",prob:"10 + 5 PYQ",rev:"30 min entropy/Carnot",cls:"other"},
-  {d:30,sub:"Thermo",topic:"Maxwell's relations & potentials",detail:"U,H,F,G, TdS equations, Cₚ−Cᵥ",prob:"10 + 5 PYQ",rev:"30 min Maxwell relations",cls:"other"},
-  {d:31,sub:"Thermo",topic:"Phase transitions & equilibrium",detail:"Clausius–Clapeyron, chemical potential",prob:"10 + 5 PYQ",rev:"30 min Clausius–Clapeyron",cls:"other"},
-  {d:32,sub:"Stat",topic:"Microstates & Maxwell–Boltzmann",detail:"Ensembles, partition function, ideal gas",prob:"13 + 7 PYQ",rev:"30 min partition fn",cls:"other"},
-  {d:33,sub:"Stat",topic:"Fermi–Dirac & Bose–Einstein",detail:"FD/BE distributions, BEC, classical limit",prob:"13 + 7 PYQ",rev:"30 min FD/BE/MB",cls:"other"},
-  {d:34,sub:"Stat",topic:"Applications (end Thermo/Stat)",detail:"Blackbody, Fermi gas, Debye/Einstein specific heat",prob:"20 + 10 PYQ",rev:"30 min Planck/Fermi",cls:"other"},
-  {d:36,sub:"Solid",topic:"Crystal structure & band theory",detail:"Bravais, reciprocal lattice, Bloch theorem",prob:"10 Kittel + 5 PYQ",rev:"30 min reciprocal lattice",cls:"other"},
-  {d:37,sub:"Solid",topic:"E–k diagram & effective mass",detail:"Nearly-free/tight-binding, m*=ħ²/(d²E/dk²)",prob:"12 + 6 PYQ",rev:"30 min effective mass",cls:"other"},
-  {d:38,sub:"Solid",topic:"Fermi level & density of states",detail:"DOS 3D/2D/1D/0D, Hall effect",prob:"13 + 6 PYQ",rev:"30 min DOS formulas",cls:"other"},
-  {d:39,sub:"Solid",topic:"Semiconductors",detail:"Doping, p–n junction, diode equation",prob:"12 + 6 PYQ",rev:"30 min diode eqn",cls:"other"},
-  {d:40,sub:"Solid",topic:"Superconductivity",detail:"Meissner, BCS, Josephson, flux quantization",prob:"13 + 7 PYQ",rev:"30 min Josephson",cls:"other"},
-  {d:41,sub:"Electronics",topic:"Semiconductor devices: BJT",detail:"Biasing, α/β, small-signal h-parameters",prob:"10 Sedra + 5 PYQ",rev:"30 min BJT relations",cls:"other"},
-  {d:42,sub:"Electronics",topic:"MOSFET",detail:"Threshold, I–V, transconductance, channel-length mod.",prob:"10 + 5 PYQ",rev:"30 min MOSFET I–V",cls:"other"},
-  {d:43,sub:"Electronics",topic:"Diode circuits & equivalent circuits",detail:"Rectifiers, Zener; BJT/MOSFET small-signal",prob:"10 + 5 PYQ",rev:"30 min diode models",cls:"other"},
-  {d:44,sub:"Electronics",topic:"Amplifiers & frequency response",detail:"CE/CS gain, Bode plots, Miller effect",prob:"12 + 6 PYQ",rev:"30 min gain/cutoff",cls:"other"},
-  {d:45,sub:"Electronics",topic:"Feedback, oscillators & op-amps",detail:"Barkhausen, RC/LC osc, op-amp configs",prob:"13 + 7 PYQ",rev:"30 min Barkhausen",cls:"other"},
-  {d:46,sub:"Optics",topic:"Interference",detail:"YDSE, thin film, Michelson",prob:"10 Hecht + 5 PYQ",rev:"30 min fringe width",cls:"other"},
-  {d:47,sub:"Optics",topic:"Diffraction",detail:"Single/double slit, grating, resolving power",prob:"10 + 5 PYQ",rev:"30 min grating eqn",cls:"other"},
-  {d:49,sub:"Optics",topic:"Diffraction cont. & Polarization",detail:"Fraunhofer/Fresnel, Malus, Brewster, Jones calculus",prob:"15 + 8 PYQ",rev:"30 min Malus/Brewster",cls:"other"},
-  {d:50,sub:"Optics",topic:"Coherence & full PYQ set",detail:"Temporal/spatial coherence, complete Optics PYQ",prob:"20 PYQ + 5 Hecht",rev:"30 min Optics sheet",cls:"other"},
+  {d:1,sub:"Measurements",topic:"Measurements & Error Analysis: units, dimensions, least count, significant figures",detail:"Error propagation, dimensional analysis, methods of measurement",prob:"10 problems",rev:"30 min error propagation",cls:"math"},
+  {d:2,sub:"Measurements",topic:"Measurements: 2-probe/4-probe, lock-in amplifier, DC power supply, grounding",detail:"Ground loops, signal processing, instrumentation",prob:"8 problems + 4 PYQ",rev:"30 min instruments",cls:"math"},
+  {d:3,sub:"Math",topic:"Linear Algebra: vector spaces, subspaces, basis, dimension",detail:"Independence, spanning, dim(U+W) formula",prob:"10 MS + 5 PYQ",rev:"30 min basis/dimension",cls:"math"},
+  {d:4,sub:"Math",topic:"Linear Algebra: eigenvalues, eigenvectors, symmetric matrices, spectral theorem",detail:"Av=λv, det(A−λI)=0, Σλ=trace, symmetric → real λ",prob:"10 MS + 5 PYQ",rev:"30 min eigenvalues",cls:"math"},
+  {d:5,sub:"Math",topic:"Linear Algebra: Cayley–Hamilton, diagonalization, PYQ set",detail:"Aⁿ via CH, inverse via CH, P⁻¹AP=D",prob:"10 MS + 5 PYQ",rev:"30 min CH theorem",cls:"math"},
+  {d:6,sub:"Math",topic:"ODE: first-order (separable, exact, Bernoulli, integrating factor)",detail:"Homogeneous, linear, substitutions",prob:"6 MS + 3 PYQ",rev:"30 min ODE formulas",cls:"math"},
+  {d:7,sub:"Math",topic:"ODE: second-order, Wronskian, variation of parameters",detail:"Constant coefficients, Euler–Cauchy",prob:"6 MS + 3 PYQ",rev:"30 min Wronskian",cls:"math"},
+  {d:8,sub:"Math",topic:"PDE: wave, heat, Laplace; separation of variables",detail:"Boundary & initial conditions",prob:"6 MS + 3 PYQ",rev:"30 min PDE canonical",cls:"math"},
+  {d:9,sub:"Math",topic:"Fourier Series & Transforms: series, half-range, FT pairs, convolution",detail:"Orthogonality, Parseval, Dirac delta",prob:"8 MS + 4 PYQ",rev:"30 min Fourier",cls:"math"},
+  {d:10,sub:"Math",topic:"Complex Analysis: Cauchy–Riemann, Cauchy integral, Taylor/Laurent, residues",detail:"Analytic functions, singularities, residue theorem",prob:"10 MS + 5 PYQ",rev:"30 min residue",cls:"math"},
+  {d:11,sub:"Math",topic:"Complex Analysis: contour integration, Jordan's lemma, PYQ set",detail:"Improper integrals, trigonometric integrals",prob:"10 MS + 5 PYQ",rev:"30 min Jordan's lemma",cls:"math"},
+  {d:12,sub:"CM",topic:"Lagrangian formulation: constraints, generalized coordinates, D'Alembert",detail:"Holonomic/scleronomic, DOF, Euler–Lagrange equation",prob:"8 CM + 4 PYQ",rev:"30 min E-L equation",cls:"cm"},
+  {d:13,sub:"CM",topic:"Cyclic coordinates, conserved momenta, small oscillations, normal modes",detail:"Normal frequencies, coupled oscillators, mode vectors",prob:"10 CM + 5 PYQ",rev:"30 min normal modes",cls:"cm"},
+  {d:14,sub:"CM",topic:"Poisson brackets, canonical transformations, PYQ set",detail:"Fundamental brackets, generating functions",prob:"8 CM + 5 PYQ",rev:"30 min brackets",cls:"cm"},
+  {d:15,sub:"Thermo",topic:"Laws of thermodynamics: zeroth/first/second, entropy, Carnot",detail:"Internal energy, work, heat, reversible/irreversible",prob:"10 + 5 PYQ",rev:"30 min entropy/Carnot",cls:"other"},
+  {d:16,sub:"Thermo",topic:"Maxwell's relations & thermodynamic potentials",detail:"U,H,F,G, TdS equations, Cₚ−Cᵥ",prob:"10 + 5 PYQ",rev:"30 min Maxwell relations",cls:"other"},
+  {d:17,sub:"Thermo",topic:"Phase transitions & equilibrium",detail:"Clausius–Clapeyron, latent heat, chemical potential",prob:"10 + 5 PYQ",rev:"30 min C-C equation",cls:"other"},
+  {d:18,sub:"Stat",topic:"Microstates, ensembles, partition function, Maxwell–Boltzmann",detail:"Microcanonical/canonical/grand canonical, ideal gas",prob:"13 + 7 PYQ",rev:"30 min partition fn",cls:"other"},
+  {d:19,sub:"Stat",topic:"Fermi–Dirac & Bose–Einstein distributions",detail:"Chemical potential, BEC, classical limit, occupation numbers",prob:"13 + 7 PYQ",rev:"30 min FD/BE/MB",cls:"other"},
+  {d:20,sub:"Stat",topic:"Applications: blackbody, Fermi gas, Debye/Einstein specific heat",detail:"Planck, Stefan–Boltzmann, Wien, Fermi energy",prob:"20 + 10 PYQ",rev:"30 min Planck/Fermi",cls:"other"},
+  {d:21,sub:"QM",topic:"QM foundation: wave function, Born interpretation, Schrödinger equation",detail:"Time-dependent/independent, superposition, normalization",prob:"10 + 5 PYQ",rev:"30 min Schrödinger",cls:"qm"},
+  {d:22,sub:"QM",topic:"Operators: Hermitian, expectation values, eigenvalue problems",detail:"Observables, eigenfunction completeness",prob:"10 + 5 PYQ",rev:"30 min Hermitian",cls:"qm"},
+  {d:23,sub:"QM",topic:"Uncertainty: ΔxΔp≥ħ/2, commutators [x̂,p̂]=iħ, Ehrenfest",detail:"Compatible observables",prob:"10 + 5 PYQ",rev:"30 min uncertainty",cls:"qm"},
+  {d:24,sub:"QM",topic:"Perturbation theory: time-independent (non-degenerate + degenerate)",detail:"First/second order energy, degeneracy lifting",prob:"13 + 7 PYQ",rev:"30 min perturbation",cls:"qm"},
+  {d:25,sub:"QM",topic:"Time-dependent perturbation, Fermi's golden rule",detail:"Transition probabilities, sudden/adiabatic",prob:"14 + 7 PYQ",rev:"30 min golden rule",cls:"qm"},
+  {d:26,sub:"QM",topic:"Angular momentum: operators, raising/lowering, spin-½, Pauli matrices",detail:"Commutation relations, eigenvalues",prob:"17 + 8 PYQ",rev:"30 min angular momentum",cls:"qm"},
+  {d:27,sub:"QM",topic:"Hydrogen atom: radial equation, energy levels, Zeeman effect",detail:"Degeneracy, wavefunctions, spin–orbit coupling",prob:"18 + 9 PYQ",rev:"30 min Eₙ=−13.6/n²",cls:"qm"},
+  {d:28,sub:"QM",topic:"QM PYQ marathon + full revision",detail:"Complete QM PYQ set 2017–2026",prob:"25 PYQ",rev:"1 h full QM sheet",cls:"qm"},
+  {d:29,sub:"EM",topic:"Electrostatics: Gauss, Poisson/Laplace, method of images, BC on E/D",detail:"Boundary value problems, separation of variables",prob:"10 Griffiths + 5 PYQ",rev:"30 min BC/images",cls:"other"},
+  {d:30,sub:"EM",topic:"Magnetostatics: Biot–Savart, Ampere, vector potential, BC on B/H",detail:"Magnetic dipole, scalar potential",prob:"10 Griffiths + 5 PYQ",rev:"30 min Ampere",cls:"other"},
+  {d:31,sub:"EM",topic:"Maxwell's equations: all forms, displacement current, gauges",detail:"Continuity equation, wave equation, Coulomb/Lorenz",prob:"10 Griffiths + 5 PYQ",rev:"30 min Maxwell",cls:"other"},
+  {d:32,sub:"EM",topic:"Plane waves: polarization, Poynting, Fresnel coefficients",detail:"Linear/circular polarization, reflection/transmission",prob:"10 Griffiths + 5 PYQ",rev:"30 min Poynting/Fresnel",cls:"other"},
+  {d:33,sub:"EM",topic:"Waves in media: skin depth, dispersion, waveguides TE/TM, cutoff",detail:"Conductors, dielectrics, guided wavelength",prob:"10 Griffiths + 5 PYQ",rev:"30 min cutoff",cls:"other"},
+  {d:34,sub:"EM",topic:"Waveguides & cavities: modes, resonant frequency, Q-factor",detail:"Mode indices, degenerate modes, rectangular cavity",prob:"12 Griffiths + 6 PYQ",rev:"30 min mode condition",cls:"other"},
+  {d:35,sub:"EM",topic:"Radiation: retarded potentials, Larmor, dipole radiation",detail:"Radiation power, antenna pattern",prob:"13 Griffiths + 7 PYQ",rev:"30 min Larmor",cls:"other"},
+  {d:36,sub:"Solid",topic:"Crystal structure: Bravais, primitive cell, reciprocal lattice, Brillouin zones",detail:"Bloch theorem, periodic potential",prob:"10 Kittel + 5 PYQ",rev:"30 min reciprocal",cls:"other"},
+  {d:37,sub:"Solid",topic:"Band theory: E–k diagram, effective mass, band gap",detail:"Nearly-free electron model, direct/indirect gap",prob:"12 + 6 PYQ",rev:"30 min m*=ħ²/(d²E/dk²)",cls:"other"},
+  {d:38,sub:"Solid",topic:"Density of states (3D/2D/1D/0D), Fermi level, Hall effect",detail:"Fermi surface, metals vs insulators",prob:"13 + 6 PYQ",rev:"30 min DOS",cls:"other"},
+  {d:39,sub:"Solid",topic:"Semiconductors: doping, p–n junction, diode equation",detail:"Depletion region, built-in potential, I–V",prob:"12 + 6 PYQ",rev:"30 min diode eqn",cls:"other"},
+  {d:40,sub:"Solid",topic:"Superconductivity: Meissner, BCS, Josephson, flux quantization",detail:"Type I/II, critical temp/field",prob:"13 + 7 PYQ",rev:"30 min Josephson",cls:"other"},
+  {d:41,sub:"Atomic",topic:"Atomic physics: Bohr model, hydrogen spectra, fine structure, LS coupling",detail:"Selection rules, spectral terms",prob:"10 + 5 PYQ",rev:"30 min LS coupling",cls:"other"},
+  {d:42,sub:"Atomic",topic:"Atomic/Molecular: Zeeman, Stark effect, molecular spectra",detail:"Rotational/vibrational spectra, Raman",prob:"10 + 5 PYQ",rev:"30 min Zeeman",cls:"other"},
+  {d:43,sub:"Nuclear",topic:"Nuclear properties: binding energy, liquid drop model, nuclear forces",detail:"Nuclear spin, magnetic moment, shell model",prob:"10 + 5 PYQ",rev:"30 min binding energy",cls:"other"},
+  {d:44,sub:"Nuclear",topic:"Radioactivity: alpha/beta/gamma decay, nuclear reactions",detail:"Decay laws, half-life, Q-value",prob:"10 + 5 PYQ",rev:"30 min decay",cls:"other"},
+  {d:45,sub:"Nuclear",topic:"Nuclear: fission/fusion, detectors, PYQ set",detail:"Nuclear reactors, particle detectors, accelerators",prob:"10 + 5 PYQ",rev:"30 min Q-value",cls:"other"},
+  {d:46,sub:"Electronics",topic:"BJT: structure, biasing, α/β, small-signal h-parameters",detail:"Active/saturation/cutoff, I/O characteristics",prob:"10 Sedra + 5 PYQ",rev:"30 min BJT",cls:"other"},
+  {d:47,sub:"Electronics",topic:"MOSFET: threshold, I–V, transconductance, channel-length mod.",detail:"Saturation/triode regions, enhancement/depletion",prob:"10 + 5 PYQ",rev:"30 min MOSFET",cls:"other"},
+  {d:48,sub:"Electronics",topic:"Diode circuits: models, rectifiers, Zener, equivalent circuits",detail:"Ideal/constant-voltage, half/full-wave, BJT/MOSFET equiv",prob:"10 + 5 PYQ",rev:"30 min diode models",cls:"other"},
+  {d:49,sub:"Electronics",topic:"Amplifiers: CE/CS gain, frequency response, Bode, Miller effect",detail:"I/O impedance, gain-bandwidth product",prob:"12 + 6 PYQ",rev:"30 min gain/cutoff",cls:"other"},
+  {d:50,sub:"Electronics",topic:"Feedback, oscillators, op-amps: Barkhausen, RC/LC, op-amp configs",detail:"Negative feedback, transfer functions",prob:"13 + 7 PYQ",rev:"30 min op-amp",cls:"other"},
+  {d:51,sub:"Optics",topic:"Optical Physics: interference, YDSE, thin film, coherence",detail:"Fringe width, Michelson, phase change",prob:"10 Hecht + 5 PYQ",rev:"30 min fringe width",cls:"other"},
+  {d:52,sub:"Optics",topic:"Optical Physics: diffraction, single/double slit, grating, resolving power",detail:"Fraunhofer/Fresnel, missing orders",prob:"10 + 5 PYQ",rev:"30 min grating",cls:"other"},
+  {d:53,sub:"Optics",topic:"Optical Physics: polarization, Malus, Brewster, Jones calculus",detail:"Circular/elliptical, polarizers",prob:"10 + 5 PYQ",rev:"30 min Malus/Brewster",cls:"other"},
+  {d:54,sub:"Optics",topic:"Optical Physics: Fabry–Pérot, Michelson, ray-transfer matrices, Rayleigh",detail:"Interferometers, cavity, criterion",prob:"12 + 6 PYQ",rev:"30 min FP/Michelson",cls:"other"},
+  {d:55,sub:"Optics",topic:"Optical Physics: grating dispersion, coherence, PYQ set",detail:"Spatial/temporal coherence, visibility",prob:"12 + 6 PYQ",rev:"30 min dispersion",cls:"other"},
+  {d:56,sub:"Mixed",topic:"Atomic/Nuclear + Electronics + Optics: full PYQ set",detail:"Mixed marathon — all remaining sections",prob:"25 PYQ",rev:"1 h mixed sheet",cls:"other"},
 ];
 
 const SUBJECTS = [
-  {n:"Mathematical Physics",w:"~2–3 marks",topics:["Linear Algebra","Differential Equations","Fourier Series & Transforms","Complex Analysis"]},
-  {n:"Classical Mechanics",w:"~5 marks",topics:["Lagrangian Formulation","Hamiltonian","Poisson Brackets","Small Oscillations"]},
-  {n:"Quantum Mechanics",w:"~20% weight",topics:["Formalism","Operators","Perturbation Theory","Angular Momentum","Hydrogen Atom"]},
-  {n:"Electromagnetic Theory",w:"~4–5 marks",topics:["Electrostatics","Magnetostatics","Maxwell's Eqs","Waveguides","Radiation"]},
-  {n:"Thermo & Stat Physics",w:"~5–6 marks",topics:["Laws of Thermo","Maxwell Relations","Ensembles","FD/BE/MB","Blackbody"]},
-  {n:"Solid State Physics",w:"~3–4 marks",topics:["Crystal Structure","Band Theory","Density of States","Semiconductors","Superconductivity"]},
-  {n:"Electronics",w:"~2–3 marks",topics:["BJT","MOSFET","Amplifiers","Oscillators","Op-amps"]},
-  {n:"Optics",w:"~3–4 marks",topics:["Interference","Diffraction","Polarization","Coherence"]},
+  {n:"Measurements & Error Analysis",w:"~2–3 marks",topics:["Units & Dimensions","Least Count","Significant Figures","Error Propagation","2-probe/4-probe","Lock-in Amplifier"]},
+  {n:"Mathematical Physics",w:"~7–9 marks",topics:["Linear Algebra","Differential Equations","Fourier Series & Transforms","Complex Analysis"]},
+  {n:"Classical Mechanics",w:"~10–12 marks",topics:["Lagrangian Formulation","Euler–Lagrange","Small Oscillations","Poisson Brackets"]},
+  {n:"Thermo & Stat Mechanics",w:"~8–10 marks",topics:["Laws of Thermo","Maxwell Relations","Ensembles","FD/BE/MB","Blackbody"]},
+  {n:"Electromagnetic Theory",w:"~10–12 marks",topics:["Electrostatics","Magnetostatics","Maxwell's Eqs","Waveguides","Radiation"]},
+  {n:"Optical Physics",w:"~4–6 marks",topics:["Interference","Diffraction","Polarization","Jones Calculus","Fabry–Pérot","Coherence"]},
+  {n:"Quantum Mechanics",w:"~8–10 marks",topics:["Formalism","Operators","Uncertainty","Perturbation Theory","Angular Momentum","Hydrogen Atom"]},
+  {n:"Atomic & Molecular Physics",w:"~5–7 marks",topics:["Bohr Model","LS Coupling","Zeeman/Stark","Molecular Spectra"]},
+  {n:"Solid State Physics",w:"~5–7 marks",topics:["Crystal Structure","Band Theory","Density of States","Semiconductors","Superconductivity"]},
+  {n:"Nuclear & Particle Physics",w:"~6–8 marks",topics:["Nuclear Properties","Binding Energy","Radioactivity","Fission/Fusion","Detectors"]},
+  {n:"Electronics",w:"~4–6 marks",topics:["BJT","MOSFET","Diode Circuits","Amplifiers","Oscillators","Op-amps"]},
   {n:"General Aptitude",w:"15 marks",topics:["Reading Comprehension","Percentages","Ratio","Time & Work","Probability"]},
 ];
 
@@ -711,14 +726,37 @@ const PYQS = [
   {y:2023,s:"QM",t:"Perturbation",q:"In non-degenerate time-independent perturbation theory, the first-order correction to energy is:",opts:["⟨n|H'|n⟩","⟨n|H'|m⟩","Σ|⟨n|H'|m⟩|²/(Eₙ−Eₘ)","0"],a:0,sol:"First-order energy correction Eₙ⁽¹⁾ = ⟨ψₙ⁽⁰⁾|H'|ψₙ⁽⁰⁾⟩ — the expectation of the perturbation in the unperturbed state.",trick:"1st order energy = diagonal element (expectation). 1st order wavefunction = off-diagonal sum.",d:16},
   {y:2024,s:"EM",t:"Maxwell",q:"The displacement current term in Maxwell's equations accounts for:",opts:["Changing electric field producing magnetic field","Changing magnetic field producing electric field","Charge conservation","Gauss's law"],a:0,sol:"∂D/∂t term: a changing electric field acts as a current source for magnetic field — essential for EM wave propagation.",trick:"Maxwell's equations are a guaranteed question every year. Write all 4 in both forms.",d:24},
   {y:2023,s:"Thermo",t:"Maxwell Relations",q:"From Maxwell's relations, (∂S/∂V)_T equals:",opts:["(∂P/∂T)_V","−(∂P/∂T)_V","(∂V/∂T)_P","−(∂V/∂T)_P"],a:0,sol:"(∂S/∂V)_T = (∂P/∂T)_V — one of the four Maxwell relations.",trick:"Memorize all four Maxwell relations via the 'magic square' / thermodynamic potentials.",d:30},
+  /* ===== NEW: Measurements (Section 1) ===== */
+  {y:2024,s:"Measurements",t:"Significant Figures",q:"The number of significant figures in 0.00450 is:",opts:["2","3","5","6"],a:1,sol:"Leading zeros are not significant. 0.00450 has 3 significant figures (4, 5, 0). The trailing zero after decimal is significant.",trick:"Leading zeros kabhi significant nahi. Trailing zeros after decimal ARE significant.",d:1},
+  {y:2023,s:"Measurements",t:"Error Propagation",q:"If z = x·y and x, y have fractional errors δx/x and δy/y, the fractional error in z is:",opts:["δx/x + δy/y","δx/x − δy/y","√((δx/x)² + (δy/y)²)","(δx/x)·(δy/y)"],a:0,sol:"For multiplication/division, fractional errors add: δz/z = δx/x + δy/y.",trick:"Multiplication → errors ADD. Addition/subtraction → absolute errors add.",d:1},
+  {y:2023,s:"Measurements",t:"Least Count",q:"A vernier caliper has 20 divisions on vernier scale matching 19 mm. Its least count is:",opts:["0.05 mm","0.01 mm","0.02 mm","0.1 mm"],a:0,sol:"LC = 1 MSD − 1 VSD = 1mm − 19/20 mm = 0.05 mm.",trick:"LC = (1 MSD)/(number of vernier divisions) = 1/20 = 0.05 mm.",d:1},
+  {y:2025,s:"Measurements",t:"Lock-in Amplifier",q:"A lock-in amplifier is used to measure:",opts:["A small AC signal buried in noise at a known reference frequency","DC voltages only","Large signals","Phase of DC signal"],a:0,sol:"Lock-in amplifier extracts a small signal at a specific reference frequency, rejecting broadband noise. New in GATE 2027 syllabus.",trick:"Lock-in = phase-sensitive detection at reference frequency.",d:2},
+  /* ===== NEW: Optical Physics (Section 6) ===== */
+  {y:2024,s:"Optics",t:"Jones Calculus",q:"The Jones matrix for a quarter-wave plate with fast axis along x is:",opts:["[[1,0],[0,i]]","[[1,0],[0,−i]]","[[0,1],[1,0]]","[[i,0],[0,1]]"],a:0,sol:"QWP: introduces π/2 phase difference. Jones matrix = diag(1, i) for fast axis along x. New in GATE 2027.",trick:"QWP = diag(1,i), HWP = diag(1,−1), linear polarizer x = [[1,0],[0,0]].",d:53},
+  {y:2023,s:"Optics",t:"Fabry–Pérot",q:"For a Fabry–Pérot interferometer, the free spectral range (FSR) is:",opts:["c/2nd","c/nd","nd/c","2c/nd"],a:0,sol:"FSR = c/(2nd) where d is cavity length, n refractive index. New in GATE 2027.",trick:"FSR = c/(2nd). Finesse F = π√R/(1−R).",d:54},
+  {y:2024,s:"Optics",t:"Ray-transfer Matrix",q:"The ray-transfer matrix for a thin lens of focal length f is:",opts:["[[1,0],[−1/f,1]]","[[1,−1/f],[0,1]]","[[1,0],[f,1]]","[[0,1],[−1/f,0]]"],a:0,sol:"Thin lens matrix: [[1,0],[−1/f,1]]. New in GATE 2027.",trick:"Lens = [[1,0],[−1/f,1]], free space d = [[1,d],[0,1]].",d:54},
+  {y:2023,s:"Optics",t:"Michelson",q:"In a Michelson interferometer, if one mirror moves by λ/2, the number of fringes that shift is:",opts:["1","2","0.5","4"],a:0,sol:"Each fringe shift corresponds to mirror movement of λ/2. Moving by λ/2 → 1 fringe shifts.",trick:"Δx = m·λ/2 (m = fringes). Mirror moves λ/2 → 1 fringe.",d:51},
+  {y:2025,s:"Optics",t:"Grating Dispersion",q:"The angular dispersion of a grating is given by:",opts:["dθ/dλ = m/(d·cosθ)","dθ/dλ = d·cosθ/m","dθ/dλ = m·d/cosθ","dθ/dλ = cosθ/(m·d)"],a:0,sol:"From grating eqn d·sinθ = mλ, differentiating: dθ/dλ = m/(d·cosθ). New in GATE 2027.",trick:"Dispersion = m/(d·cosθ). Resolving power = mN.",d:55},
+  /* ===== NEW: Atomic & Molecular (Section 8) ===== */
+  {y:2024,s:"Atomic",t:"LS Coupling",q:"For LS coupling, the total angular momentum quantum number J ranges from:",opts:["|L−S| to L+S","0 to L+S","L to S","|L+S| to L−S"],a:0,sol:"J = |L−S|, |L−S|+1, ..., L+S. This gives the fine structure levels.",trick:"J ranges |L−S| to L+S in integer steps.",d:41},
+  {y:2023,s:"Atomic",t:"Zeeman Effect",q:"In the normal Zeeman effect, the energy splitting of a spectral line is proportional to:",opts:["B (magnetic field)","B²","1/B","√B"],a:0,sol:"ΔE = μ_B·B·Δm — linear in B. Normal Zeeman: no spin contribution.",trick:"Normal Zeeman: ΔE = μ_B·B·Δm. Anomalous: includes g-factor.",d:42},
+  {y:2023,s:"Atomic",t:"Bohr Model",q:"The energy of the nth Bohr orbit of hydrogen is:",opts:["−13.6/n² eV","−13.6n² eV","−13.6/n eV","−3.4/n² eV"],a:0,sol:"Eₙ = −13.6/n² eV. Ground state n=1 → −13.6 eV, first excited n=2 → −3.4 eV.",trick:"Eₙ = −13.6/n² eV. Rydberg: 1/λ = R(1/n₁²−1/n₂²).",d:41},
+  /* ===== NEW: Nuclear & Particle (Section 10) ===== */
+  {y:2024,s:"Nuclear",t:"Binding Energy",q:"The semi-empirical mass formula (liquid drop model) includes which term(s)?",opts:["Volume, surface, Coulomb, asymmetry, pairing","Only volume","Only Coulomb","Volume and surface only"],a:0,sol:"B = aᵥA − aₛA^{2/3} − a꜀Z²/A^{1/3} − aₐ(N−Z)²/A + δ(A,Z). All 5 terms.",trick:"Liquid drop: Volume − Surface − Coulomb − Asymmetry ± Pairing.",d:43},
+  {y:2023,s:"Nuclear",t:"Radioactivity",q:"The half-life of a radioactive sample is T. After 3T, the fraction remaining is:",opts:["1/8","1/4","1/16","1/3"],a:0,sol:"N = N₀/2^n where n = t/T = 3. N = N₀/8.",trick:"After n half-lives: fraction = 1/2ⁿ. 3 half-lives → 1/8.",d:44},
+  {y:2023,s:"Nuclear",t:"Q-value",q:"In a nuclear reaction, the Q-value is:",opts:["The energy released (or absorbed)","The binding energy","The excitation energy","The Coulomb barrier"],a:0,sol:"Q = (mass of reactants − mass of products)c². Positive Q → exothermic.",trick:"Q = Δm·c². Positive → energy released.",d:45},
 ];
 
 const FORMULAS = [
+  {t:"Measurements",items:["Least count (vernier) = 1 MSD / N","Error: δz/z = δx/x + δy/y (mult/div)","Absolute errors add for add/sub","QWP = diag(1,i), HWP = diag(1,−1)","Lock-in = phase-sensitive detection"]},
   {t:"Linear Algebra",items:["λ² − trace(A)λ + det(A) = 0  (2×2)","Σλᵢ = trace(A)  |  Πλᵢ = det(A)","Symmetric A ⟹ all λ real, eigenvectors orthogonal","A = QΛQᵀ (spectral theorem)","dim(U+W) = dim(U)+dim(W)−dim(U∩W)","rank + nullity = n"]},
   {t:"Quantum Mechanics",items:["[x̂,p̂] = iħ  →  ΔxΔp ≥ ħ/2","Eₙ⁽¹⁾ = ⟨n|H'|n⟩  (1st order energy)","Eₙ = −13.6/n² eV (hydrogen)","[Lᵢ,Lⱼ] = iħεᵢⱼₖLₖ","H|ψ⟩ = E|ψ⟩ (time-independent)"]},
   {t:"Electromagnetism",items:["∇·E = ρ/ε₀, ∇×E = −∂B/∂t","∇·B = 0, ∇×B = μ₀J + μ₀ε₀∂E/∂t","Poynting: S = E×H","Skin depth δ = √(2/ωμσ)","Waveguide cutoff f꜀ = c/2 · √((m/a)²+(n/b)²)"]},
   {t:"Thermo/Stat",items:["Maxwell relations (4)","dU = TdS − PdV, dG = −SdT + VdP","Planck: u(ν) = 8πhν³/c³ · 1/(e^{hν/kT}−1)","Fermi energy E_F = ħ²/2m (3π²n)^{2/3}","Carnot η = 1 − T꜀/Tₕ"]},
   {t:"Solid State",items:["m* = ħ²/(d²E/dk²)","Bloch: ψₖ(r) = e^{ik·r}uₖ(r)","DOS 3D ∝ E^{1/2}, 2D constant, 1D ∝ E^{−1/2}","Josephson: I = I꜀sin(φ), dφ/dt = 2eV/ħ","Flux quantum Φ₀ = h/2e"]},
+  {t:"Optical Physics",items:["FSR (Fabry–Pérot) = c/(2nd)","Finesse F = π√R/(1−R)","Lens matrix [[1,0],[−1/f,1]], space [[1,d],[0,1]]","Dispersion dθ/dλ = m/(d·cosθ)","Michelson: Δx = m·λ/2"]},
+  {t:"Atomic/Molecular",items:["Eₙ = −13.6/n² eV (Bohr)","J = |L−S| ... L+S (LS coupling)","Normal Zeeman: ΔE = μ_B·B·Δm","Rydberg: 1/λ = R(1/n₁²−1/n₂²)","Molecular: E_rot = BJ(J+1)"]},
+  {t:"Nuclear",items:["B = aᵥA − aₛA^{2/3} − a꜀Z²/A^{1/3} − aₐ(N−Z)²/A + δ","N = N₀/2^n (n = t/T)","Q = Δm·c²","Half-life T = ln2/λ","Binding energy B.E. = Δm·931.5 MeV"]},
 ];
 
 const FLASHCARDS = [
@@ -730,6 +768,14 @@ const FLASHCARDS = [
   {q:"Carnot efficiency",a:"η = 1 − T꜀/Tₕ (temperatures in Kelvin)."},
   {q:"Effective mass",a:"m* = ħ²/(d²E/dk²)."},
   {q:"Diode equation",a:"I = I₀(e^{V/nVₜ} − 1)."},
+  {q:"Least count (vernier)",a:"LC = 1 MSD / N (vernier divisions). New GATE 2027."},
+  {q:"Error propagation",a:"Mult/div: δz/z = δx/x + δy/y. Add/sub: absolute errors add."},
+  {q:"Jones matrix (QWP)",a:"diag(1, i) — fast axis along x. HWP = diag(1, −1)."},
+  {q:"Fabry–Pérot FSR",a:"FSR = c/(2nd). Finesse F = π√R/(1−R)."},
+  {q:"LS coupling J",a:"J = |L−S| to L+S in integer steps."},
+  {q:"Liquid drop model",a:"B = Volume − Surface − Coulomb − Asymmetry ± Pairing."},
+  {q:"Half-life",a:"N = N₀/2ⁿ (n = t/T). After 3T → 1/8 remains."},
+  {q:"Q-value",a:"Q = Δm·c². Positive → exothermic reaction."},
 ];
 
 const CHECKLIST = [
@@ -743,14 +789,17 @@ const CHECKLIST = [
 ];
 
 const RESOURCES = [
+  ["Measurements & Error Analysis","Standard lab/error manual","Units, least count, error propagation, lock-in amplifier"],
   ["Mathematical Physics","M.S. Sharma","Linear Algebra, ODE/PDE, Fourier, Complex Analysis"],
   ["Classical Mechanics","N.C. Rana & P.K. Joag","Lagrangian, Hamiltonian, small oscillations"],
   ["Quantum Mechanics","N. Zettili","Formalism, operators, perturbation, hydrogen"],
   ["Electromagnetic Theory","D.J. Griffiths","Electrostatics → radiation"],
   ["Thermo & Stat Physics","F. Reif / R.K. Pathria","Laws, Maxwell relations, ensembles, blackbody"],
+  ["Optical Physics","E. Hecht","Interference, diffraction, polarization, coherence"],
+  ["Atomic & Molecular","B.H. Bransden & C.J. Joachain","Atomic structure, spectra, LS coupling, molecular"],
+  ["Nuclear & Particle","D.C. Tayal / S.N. Ghoshal","Nuclear properties, decay, reactions, detectors"],
   ["Solid State Physics","C. Kittel","Crystal, band theory, semiconductors, superconductor"],
   ["Electronics","A.S. Sedra & K.C. Smith","BJT, MOSFET, amplifiers, op-amps"],
-  ["Optics","E. Hecht","Interference, diffraction, polarization"],
   ["PYQ","GATE Physics 2017–2026 solved","All sections — most important resource"],
   ["General Aptitude","R.S. Aggarwal","Quantitative + Verbal/Non-Verbal"],
 ];
@@ -983,17 +1032,29 @@ document.getElementById('resourceTable').innerHTML=RESOURCES.map(r=>`<tr><td><st
 
 /* ===== NOTES ===== */
 const NOTES = [
-  {d:1,t:"Vector Spaces & Eigenvalues",c:"Linear Algebra",content:"Subspaces, basis, dimension, Av=λv, characteristic eqn det(A−λI)=0, 2×2 shortcut λ²−trace·λ+det=0, Σλ=trace, Πλ=det, symmetric matrix → real eigenvalues + orthogonal eigenvectors (spectral theorem A=QΛQᵀ)."},
-  {d:2,t:"Characteristic Equation & Diagonalization",c:"Linear Algebra",content:"Char. polynomial p(λ)=det(A−λI), eigenvector computation, A=PDP⁻¹, diagonalizable ⟺ geometric=algebraic multiplicity."},
-  {d:3,t:"Spectral Theorem",c:"Linear Algebra",content:"Real symmetric A=QΛQᵀ (Q orthogonal). Hermitian → unitary. Positive definite ⟺ all λ>0."},
-  {d:6,t:"First-order ODEs + Lagrangian",c:"Classical Mechanics",content:"Separable, exact, linear, Bernoulli, integrating factor. Constraints, generalized coordinates, D'Alembert → Euler–Lagrange."},
-  {d:13,t:"Fourier Transforms + QM Foundation",c:"Quantum Mechanics",content:"FT pairs, convolution theorem, Dirac delta. Schrödinger eqn, Born interpretation, superposition, normalization."},
-  {d:16,t:"Complex Analysis + Perturbation",c:"Quantum Mechanics",content:"Cauchy–Riemann, analytic functions. Time-independent perturbation: Eₙ⁽¹⁾=⟨n|H'|n⟩."},
-  {d:21,t:"Electrostatics: Boundary Value",c:"Electromagnetism",content:"Gauss law, Poisson/Laplace, method of images, boundary conditions on E and D."},
-  {d:29,t:"Laws of Thermodynamics",c:"Thermo/Stat",content:"Zeroth/first/second law, entropy, reversible/irreversible, Carnot cycle η=1−T꜀/Tₕ."},
-  {d:36,t:"Crystal Structure & Band Theory",c:"Solid State",content:"Bravais lattices, reciprocal lattice, Brillouin zones, Bloch theorem ψ=e^{ik·r}u(r)."},
-  {d:41,t:"BJT",c:"Electronics",content:"Structure, biasing, α/β, current gain, active/saturation/cutoff, h-parameters."},
-  {d:46,t:"Interference",c:"Optics",content:"YDSE fringe width, thin film, Michelson, phase change on reflection."},
+  {d:1,t:"Measurements & Error Analysis",c:"Measurements",content:"Units, dimensions, least count, significant figures, error propagation. 2-probe/4-probe resistance, lock-in amplifier, grounding, ground loops, DC power supply. New GATE 2027 section."},
+  {d:3,t:"Vector Spaces & Eigenvalues",c:"Linear Algebra",content:"Subspaces, basis, dimension, Av=λv, characteristic eqn det(A−λI)=0, 2×2 shortcut λ²−trace·λ+det=0, Σλ=trace, Πλ=det, symmetric matrix → real eigenvalues + orthogonal eigenvectors (spectral theorem A=QΛQᵀ)."},
+  {d:4,t:"Characteristic Equation & Diagonalization",c:"Linear Algebra",content:"Char. polynomial p(λ)=det(A−λI), eigenvector computation, A=PDP⁻¹, diagonalizable ⟺ geometric=algebraic multiplicity."},
+  {d:5,t:"Spectral Theorem & Cayley–Hamilton",c:"Linear Algebra",content:"Real symmetric A=QΛQᵀ (Q orthogonal). Hermitian → unitary. Cayley–Hamilton: p(A)=0, Aⁿ via CH, inverse via CH."},
+  {d:6,t:"First-order ODEs",c:"Differential Equations",content:"Separable, exact, linear, Bernoulli, integrating factor, homogeneous. Substitution methods."},
+  {d:7,t:"Second-order ODEs",c:"Differential Equations",content:"Constant coefficients, Wronskian & linear independence, variation of parameters, Euler–Cauchy."},
+  {d:8,t:"PDEs",c:"Differential Equations",content:"Wave, heat, Laplace equations. Separation of variables, boundary & initial conditions."},
+  {d:9,t:"Fourier Series & Transforms",c:"Fourier Analysis",content:"Fourier series, orthogonality, half-range sine/cosine, complex form, Parseval. FT pairs, shift/scaling/derivative properties, convolution theorem, Dirac delta."},
+  {d:10,t:"Complex Analysis",c:"Complex Analysis",content:"Cauchy–Riemann equations, analytic functions, Cauchy integral theorem/formula, Taylor & Laurent series, singularities, residue theorem, contour integration, Jordan's lemma."},
+  {d:12,t:"Lagrangian Formulation",c:"Classical Mechanics",content:"Constraints (holonomic/scleronomic), generalized coordinates, DOF, D'Alembert's principle → Euler–Lagrange equation. Hamiltonian, Poisson brackets, canonical transformations. NOTE: Hamilton–Jacobi & action–angle removed from GATE 2027."},
+  {d:13,t:"Small Oscillations",c:"Classical Mechanics",content:"Normal modes, normal frequencies, coupled oscillators, eigenfrequencies, mode vectors."},
+  {d:15,t:"Thermodynamics Laws",c:"Thermo/Stat",content:"Zeroth/first/second law, entropy, reversible/irreversible, heat engines, Carnot cycle η=1−T꜀/Tₕ. Maxwell's relations, potentials U/H/F/G, TdS equations, Clausius–Clapeyron."},
+  {d:18,t:"Statistical Mechanics",c:"Thermo/Stat",content:"Microstates/macrostates, ensembles (microcanonical, canonical, grand canonical), partition function, Maxwell–Boltzmann, Fermi–Dirac, Bose–Einstein distributions, BEC, blackbody (Planck), Fermi gas, Debye/Einstein specific heat."},
+  {d:21,t:"QM Foundation",c:"Quantum Mechanics",content:"Wave function & Born interpretation, time-dependent/independent Schrödinger equation, superposition, normalization. Operators, Hermitian, expectation values, uncertainty [x̂,p̂]=iħ, Ehrenfest. NOTE: WKB & Dirac notation removed from GATE 2027."},
+  {d:24,t:"Perturbation Theory",c:"Quantum Mechanics",content:"Time-independent (non-degenerate + degenerate), first/second order energy, degeneracy lifting. Time-dependent, Fermi's golden rule. Angular momentum, raising/lowering, spin-½, Pauli matrices, hydrogen atom, Zeeman."},
+  {d:29,t:"Electrostatics",c:"Electromagnetism",content:"Gauss law, electric potential, Poisson/Laplace, method of images, separation of variables, boundary conditions on E and D. Magnetostatics, Biot–Savart, Ampere, vector potential, BC on B/H."},
+  {d:31,t:"Maxwell's Equations",c:"Electromagnetism",content:"Integral & differential form, displacement current, continuity equation, EM wave equation, gauge conditions (Coulomb, Lorenz). Plane waves, polarization, Poynting, Fresnel, skin depth, waveguides TE/TM, cavities, radiation, Larmor."},
+  {d:36,t:"Crystal Structure & Band Theory",c:"Solid State",content:"Bravais lattices, primitive/unit cells, reciprocal lattice, Brillouin zones, Bloch theorem ψ=e^{ik·r}u(r). E–k diagram, effective mass m*=ħ²/(d²E/dk²), DOS, Fermi level, Hall effect. NOTE: tight-binding removed from GATE 2027."},
+  {d:39,t:"Semiconductors & Superconductivity",c:"Solid State",content:"Doping, p–n junction, depletion region, diode equation, I–V. Meissner effect, BCS, Josephson, flux quantization Φ₀=h/2e."},
+  {d:41,t:"Atomic & Molecular Physics",c:"Atomic/Molecular",content:"Bohr model, hydrogen spectra, fine structure, LS coupling, Zeeman/Stark effect, molecular spectra (rotational/vibrational). New full section in GATE 2027."},
+  {d:43,t:"Nuclear & Particle Physics",c:"Nuclear",content:"Nuclear properties, binding energy, liquid drop model, radioactivity (α/β/γ), nuclear reactions, fission/fusion, Q-value, detectors. New full section in GATE 2027."},
+  {d:46,t:"BJT & MOSFET",c:"Electronics",content:"BJT structure, biasing, α/β, small-signal h-parameters. MOSFET threshold, I–V, transconductance, channel-length modulation. Diode circuits, amplifiers, feedback, oscillators, op-amps."},
+  {d:51,t:"Optical Physics",c:"Optical Physics",content:"Interference (YDSE, thin film, Michelson), diffraction (single/double slit, grating, resolving power), polarization (Malus, Brewster), Jones calculus, Fabry–Pérot, ray-transfer matrices, coherence, grating dispersion. New full section in GATE 2027."},
 ];
 function renderNotes(filter='all'){
   const list=document.getElementById('notesList');

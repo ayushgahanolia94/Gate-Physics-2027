@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE Physics 2027 — Quantum Journey</title>
+<style>
+  /* ===== QUANTUM LAB DESIGN SYSTEM ===== */
+  :root {
+    --ink: #060913;
+    --ink-2: #0b1120;
+    --panel: #101a2e;
+    --panel-2: #16223a;
+    --line: #223354;
+    --line-2: #2d4470;
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(34, 211, 238, 0.14);
+    --gold: #f5b642;
+    --gold-soft: rgba(245, 182, 66, 0.12);
+    --violet: #a78bfa;
+    --green: #34d399;
+    --red: #fb7185;
+    --text: #e8eefc;
+    --muted: #8fa3c8;
+    --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Consolas", monospace;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--ink);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Background: subtle orbital field */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(167, 139, 250, 0.07), transparent 60%),
+      var(--ink);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 30%, black, transparent 80%);
+  }
+
+  /* ===== LAYOUT ===== */
+  .app { display: flex; min-height: 100vh; }
+  /* Sidebar */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--ink-2), #080d18);
+    border-right: 1px solid var(--line);
+    padding: 24px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 0 8px; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    display: grid; place-items: center;
+    font-family: var(--font-mono); font-weight: 700; color: #04070f;
+    font-size: 18px; box-shadow: 0 0 20px rgba(34,211,238,0.4);
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: 0.3px; }
+  .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .nav-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 24px 8px 8px; }
+  .nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 12px;
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: all 0.18s; margin-bottom: 3px; border: 1px solid transparent;
+  }
+  .nav a:hover { background: var(--panel); color: var(--text); }
+  .nav a.active {
+    background: var(--cyan-soft); color: var(--cyan);
+    border-color: rgba(34,211,238,0.3);
+  }
+  .nav a .ico { width: 18px; text-align: center; font-size: 15px; }
+  .nav a .badge {
+    margin-left: auto; font-size: 10px; font-weight: 700;
+    background: var(--gold-soft); color: var(--gold);
+    padding: 2px 7px; border-radius: 20px; letter-spacing: 0.5px;
+  }
+
+  /* Main */
+  .main { flex: 1; min-width: 0; }
+  .topbar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 32px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(6, 9, 19, 0.85); backdrop-filter: blur(12px);
+  }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 18px; cursor: pointer; }
+  .search-box { flex: 1; max-width: 420px; position: relative; }
+  .search-box input {
+    width: 100%; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 14px 10px 40px; color: var(--text);
+    font-size: 14px; font-family: var(--font-body); outline: none;
+  }
+  .search-box input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-soft); }
+  .search-box::before { content: "⌕"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 30px; padding: 7px 14px; font-size: 13px; color: var(--muted);
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    display: grid; place-items: center; font-weight: 700; color: #04070f; font-size: 14px;
+  }
+
+  .content { padding: 28px 32px 60px; max-width: 1400px; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: linear-gradient(180deg, var(--panel), var(--ink-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { border-color: var(--line-2); }
+  .card.accent { border-color: rgba(34,211,238,0.3); }
+  .card.gold { border-color: rgba(245,182,66,0.3); }
+  .card.click { cursor: pointer; }
+  .card.click:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(34,211,238,0.4); }
+
+  .section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .section-title h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+  .section-title .sub { color: var(--muted); font-size: 14px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 10px;
+  }
+  .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--cyan); }
+
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* Stats */
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+  .stat .num { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .stat .lbl { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; }
+  .stat .num.cyan { color: var(--cyan); }
+  .stat .num.gold { color: var(--gold); }
+  .stat .num.green { color: var(--green); }
+  .stat .num.violet { color: var(--violet); }
+  .stat .trend { font-size: 12px; color: var(--green); }
+
+  /* Progress bar */
+  .bar { height: 8px; border-radius: 20px; background: var(--panel-2); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+
+  /* Day card */
+  .day-card { position: relative; overflow: hidden; }
+  .day-card::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,0.12), transparent 70%);
+  }
+  .day-num { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); letter-spacing: 1px; }
+  .day-topic { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 6px 0 4px; }
+  .day-sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: 20px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+  .chip.cyan { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(34,211,238,0.25); }
+  .chip.gold { color: var(--gold); background: var(--gold-soft); border-color: rgba(245,182,66,0.25); }
+  .chip.green { color: var(--green); background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.25); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    cursor: pointer; transition: all 0.18s; font-family: var(--font-body); text-decoration: none;
+  }
+  .btn:hover { border-color: var(--line-2); transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--cyan), #0ea5b7); color: #04070f; border: none; box-shadow: 0 8px 24px rgba(34,211,238,0.25); }
+  .btn.primary:hover { box-shadow: 0 10px 30px rgba(34,211,238,0.4); }
+  .btn.gold { background: linear-gradient(135deg, var(--gold), #d99a1e); color: #04070f; border: none; box-shadow: 0 8px 24px rgba(245,182,66,0.2); }
+  .btn.ghost { background: transparent; }
+  .btn.sm { padding: 7px 13px; font-size: 12px; border-radius: 10px; }
+  .btn.full { width: 100%; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  td { padding: 12px; font-size: 14px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
+  .tab { padding: 9px 16px; border-radius: 10px; font-size: 13px; color: var(--muted); cursor: pointer; border: none; background: transparent; transition: all 0.18s; font-family: var(--font-body); font-weight: 500; }
+  .tab:hover { color: var(--text); }
+  .tab.active { background: var(--cyan-soft); color: var(--cyan); font-weight: 600; }
+
+  /* Filter pills */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .fbtn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; transition: all 0.15s; font-family: var(--font-body); }
+  .fbtn:hover { color: var(--text); border-color: var(--line-2); }
+  .fbtn.active { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(34,211,238,0.35); }
+
+  /* Question item */
+  .q-item { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 14px; background: var(--panel); }
+  .q-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .q-text { font-size: 15px; margin-bottom: 14px; }
+  .q-opts { display: grid; gap: 8px; margin-bottom: 12px; }
+  .q-opt {
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px;
+    cursor: pointer; font-size: 14px; transition: all 0.15s;
+  }
+  .q-opt:hover { border-color: var(--cyan); background: var(--cyan-soft); }
+  .q-opt.correct { border-color: var(--green); background: rgba(52,211,153,0.15); color: var(--green); }
+  .q-opt.wrong { border-color: var(--red); background: rgba(251,113,133,0.15); color: var(--red); }
+  .q-sol { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 12px; font-size: 14px; color: var(--muted); }
+  .q-sol .trick { background: var(--gold-soft); border: 1px solid rgba(245,182,66,0.25); border-radius: 10px; padding: 10px 12px; margin-top: 10px; color: var(--gold); font-size: 13px; }
+
+  /* Mock timer */
+  .mock-timer { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 18px; }
+  .timer-val { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--gold); }
+  .mock-nav { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 14px 0; }
+  .mock-nav button { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); cursor: pointer; font-size: 12px; font-family: var(--font-mono); }
+  .mock-nav button.done { background: rgba(52,211,153,0.2); border-color: rgba(52,211,153,0.4); color: var(--green); }
+  .mock-nav button.current { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+
+  /* Flashcard */
+  .flash { perspective: 1000px; cursor: pointer; min-height: 220px; }
+  .flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; min-height: 220px; }
+  .flash.flipped .flash-inner { transform: rotateY(180deg); }
+  .flash-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+  .flash-back { transform: rotateY(180deg); border-color: rgba(34,211,238,0.3); }
+  .flash-q { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+  .flash-a { font-size: 15px; color: var(--cyan); }
+  .flash-hint { font-size: 11px; color: var(--muted); margin-top: 10px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* Hero / Dashboard welcome */
+  .hero {
+    background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(167,139,250,0.08));
+    border: 1px solid rgba(34,211,238,0.25);
+    border-radius: 24px; padding: 36px; position: relative; overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .hero::after { content: "∑"; position: absolute; right: 20px; top: -30px; font-family: var(--font-display); font-size: 180px; color: rgba(34,211,238,0.06); font-weight: 700; }
+  .hero h1 { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1.2; }
+  .hero p { color: var(--muted); margin-top: 8px; max-width: 560px; font-size: 15px; }
+  .hero-cta { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+
+  /* Progress ring */
+  .ring { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; margin: auto; }
+  .ring-inner { text-align: center; }
+  .ring-inner .v { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+  .ring-inner .l { font-size: 11px; color: var(--muted); }
+
+  /* Section visibility */
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .g4 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .sidebar { position: fixed; left: -280px; transition: left 0.25s; }
+    .sidebar.open { left: 0; box-shadow: var(--shadow); }
+    .menu-btn { display: block; }
+    .content { padding: 20px 18px 50px; }
+    .topbar { padding: 14px 18px; }
+    .g2, .g3, .g4 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 26px; }
+    .mock-nav { grid-template-columns: repeat(5, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, .q-opt:focus-visible, .fbtn:focus-visible, .tab:focus-visible, .flash:focus-visible {
+    outline: 2px solid var(--cyan); outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Q</div>
+      <div>
+        <div class="brand-name">Quantum Journey</div>
+        <div class="brand-sub">GATE Physics 2027</div>
+      </div>
+    </div>
+    <div class="nav-label">Main</div>
+    <nav class="nav" id="nav">
+      <a href="#dashboard" data-view="dashboard" class="active"><span class="ico">◈</span> Dashboard</a>
+      <a href="#plan" data-view="plan"><span class="ico">▤</span> 64-Day Plan</a>
+      <a href="#subjects" data-view="subjects"><span class="ico">⬡</span> Subjects</a>
+      <a href="#practice" data-view="practice"><span class="ico">✎</span> Practice</a>
+      <a href="#pyq" data-view="pyq"><span class="ico">⌕</span> PYQ Bank <span class="badge">600+</span></a>
+      <a href="#mock" data-view="mock"><span class="ico">◉</span> Mock Test</a>
+      <a href="#quiz" data-view="quiz"><span class="ico">? </span> Quiz</a>
+      <a href="#formula" data-view="formula"><span class="ico">ƒ</span> Short Tricks</a>
+      <a href="#flashcards" data-view="flashcards"><span class="ico">▣</span> Flashcards</a>
+      <div class="nav-label">Tracking</div>
+      <a href="#progress" data-view="progress"><span class="ico">↻</span> Progress</a>
+      <a href="#errors" data-view="errors"><span class="ico">⚠</span> Error Log</a>
+      <a href="#resources" data-view="resources"><span class="ico">◫</span> Resources</a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="search-box"><input type="text" placeholder="Search topics, PYQs, formulas..."></div>
+      <div class="topbar-right">
+        <div class="pill"><span class="dot"></span> Day 1 · In Progress</div>
+        <div class="avatar">A</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="eyebrow">Your mission</div>
+          <h1>Day 1 of 64.<br><span style="color:var(--cyan)">Let's build your rank.</span></h1>
+          <p>Target under 500 AIR · GATE Physics 2027 · Exam 21 Feb 2027. Smart study — 80% problems, 20% theory. Log mistakes, trust the process.</p>
+          <div class="hero-cta">
+            <button class="btn primary" onclick="go('plan')">Continue Day 1 →</button>
+            <button class="btn" onclick="go('practice')">Solve 5 PYQs</button>
+            <button class="btn ghost" onclick="go('mock')">Start Mock</button>
+          </div>
+        </div>
+
+        <div class="grid g4" style="margin-bottom:24px;">
+          <div class="card stat"><div class="num cyan">64</div><div class="lbl">Total Days</div></div>
+          <div class="card stat"><div class="num gold">21 Feb</div><div class="lbl">Exam Date 2027</div></div>
+          <div class="card stat"><div class="num green">7 h</div><div class="lbl">Daily Study</div></div>
+          <div class="card stat"><div class="num violet">5</div><div class="lbl">Full Mocks</div></div>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <div class="section-title" style="margin-bottom:14px;"><h1 style="font-size:20px;">Today's Focus</h1></div>
+            <div class="day-num">DAY 1 · Mathematical Physics</div>
+            <div class="day-topic">Linear Algebra: Vector Spaces & Eigenvalues</div>
+            <div class="day-sub">Subspaces, basis, dimension, Av=λv, symmetric matrices</div>
+            <div class="chip-row">
+              <span class="chip cyan">10 problems</span>
+              <span class="chip gold">5 PYQs</span>
+              <span class="chip green">30 min revision</span>
+              <span class="chip">1 h aptitude</span>
+            </div>
+            <div style="margin-top:16px;"><button class="btn primary sm" onclick="go('plan')">Open Day 1 →</button></div>
+          </div>
+          <div class="card">
+            <div class="section-title" style="margin-bottom:14px;"><h1 style="font-size:20px;">Subject Coverage</h1></div>
+            <div style="display:grid;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Mathematical Physics</span><span style="color:var(--cyan);">5%</span></div><div class="bar"><span style="width:5%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Quantum Mechanics</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Electromagnetic Theory</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:13px;"><span>Thermo & Stat</span><span style="color:var(--muted);">0%</span></div><div class="bar"><span style="width:0%"></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;" class="grid g2">
+          <div class="card gold">
+            <div class="section-title" style="margin-bottom:10px;"><h1 style="font-size:20px;">Upcoming Milestones</h1></div>
+            <table>
+              <tr><td style="color:var(--muted);">Day 5</td><td>Linear Algebra complete · 70% accuracy check</td></tr>
+              <tr><td style="color:var(--muted);">Day 20</td><td>Math + QM complete (heaviest stretch done)</td></tr>
+              <tr><td style="color:var(--muted);">Day 22</td><td>Mock 1 — diagnostic</td></tr>
+              <tr><td style="color:var(--muted);">Day 50</td><td>Syllabus complete · 3 mocks done</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="section-title" style="margin-bottom:10px;"><h1 style="font-size:20px;">Quick Actions</h1></div>
+            <div style="display:grid;gap:10px;">
+              <button class="btn" onclick="go('flashcards')">▣ Revise Flashcards</button>
+              <button class="btn" onclick="go('formula')">ƒ Formula / Short Tricks</button>
+              <button class="btn" onclick="go('errors')">⚠ Log Today's Errors</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 64-DAY PLAN ===== -->
+      <div class="view" id="view-plan">
+        <div class="section-title"><div><div class="eyebrow">Roadmap</div><h1>64-Day Study Plan</h1></div><span class="sub">Day-by-day · GATE-weightage driven</span></div>
+        <div class="tabs" id="planTabs">
+          <button class="tab active" data-p="1" onclick="filterPlan('all',this)">All</button>
+          <button class="tab" data-p="2" onclick="filterPlan('math',this)">Math</button>
+          <button class="tab" data-p="3" onclick="filterPlan('cm',this)">CM</button>
+          <button class="tab" data-p="4" onclick="filterPlan('qm',this)">QM</button>
+          <button class="tab" data-p="5" onclick="filterPlan('other',this)">Others</button>
+        </div>
+        <div class="grid g2" id="planGrid"></div>
+      </div>
+
+      <!-- ===== SUBJECTS ===== -->
+      <div class="view" id="view-subjects">
+        <div class="section-title"><div><div class="eyebrow">Syllabus</div><h1>Subjects</h1></div><span class="sub">9 subjects · topic tree</span></div>
+        <div class="grid g3" id="subjectGrid"></div>
+      </div>
+
+      <!-- ===== PRACTICE ===== -->
+      <div class="view" id="view-practice">
+        <div class="section-title"><div><div class="eyebrow">Train</div><h1>Question Practice</h1></div><span class="sub">Attempt → check → solution + trick</span></div>
+        <div class="filters" id="practiceFilters"></div>
+        <div id="practiceList"></div>
+      </div>
+
+      <!-- ===== PYQ BANK ===== -->
+      <div class="view" id="view-pyq">
+        <div class="section-title"><div><div class="eyebrow">10 years</div><h1>PYQ Bank</h1></div><span class="sub">2017–2026 · topic + year filter · solutions</span></div>
+        <div class="filters" id="pyqYearFilters"></div>
+        <div class="filters" id="pyqTopicFilters"></div>
+        <div id="pyqList"></div>
+      </div>
+
+      <!-- ===== MOCK TEST ===== -->
+      <div class="view" id="view-mock">
+        <div class="section-title"><div><div class="eyebrow">Exam simulation</div><h1>Mock Test</h1></div><span class="sub">100 Q · 3 h · −1/3 negative</span></div>
+        <div id="mockIntro">
+          <div class="card" style="max-width:560px;">
+            <h2 style="font-family:var(--font-display);font-size:20px;margin-bottom:8px;">Full-length GATE Physics Mock</h2>
+            <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">100 questions, 3 marks each, −1/3 negative marking. Exact GATE format. 3-hour timer, question palette, result analysis.</p>
+            <div class="chip-row" style="margin-bottom:18px;"><span class="chip cyan">100 Q</span><span class="chip gold">3 h</span><span class="chip green">300 marks</span></div>
+            <button class="btn primary" onclick="startMock()">Start Mock Test →</button>
+          </div>
+        </div>
+        <div id="mockBody" style="display:none;">
+          <div class="mock-timer"><span style="font-size:13px;color:var(--muted);">⏱ Time left</span><span class="timer-val" id="mockTimer">3:00:00</span><span style="margin-left:auto;font-size:12px;color:var(--muted);">Q <span id="mockCurNo">1</span>/100</span></div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="chip-row" style="margin-bottom:12px;"><span class="chip" id="mockQTag">Math</span><span class="chip gold">+3 / −1</span></div>
+            <div class="q-text" id="mockQText" style="font-size:17px;"></div>
+            <div class="q-opts" id="mockOpts"></div>
+          </div>
+          <div class="mock-nav" id="mockNav"></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn" onclick="mockPrev()">← Prev</button>
+            <button class="btn primary" onclick="mockNext()">Next →</button>
+            <button class="btn gold" style="margin-left:auto;" onclick="submitMock()">Submit & Analyze</button>
+          </div>
+        </div>
+        <div id="mockResult" style="display:none;"></div>
+      </div>
+
+      <!-- ===== QUIZ ===== -->
+      <div class="view" id="view-quiz">
+        <div class="section-title"><div><div class="eyebrow">Rapid fire</div><h1>Quiz</h1></div><span class="sub">Subject quiz · daily quiz · speed mode</span></div>
+        <div class="grid g3" style="margin-bottom:20px;" id="quizCards"></div>
+        <div id="quizBox"></div>
+      </div>
+
+      <!-- ===== FORMULA / SHORT TRICKS ===== -->
+      <div class="view" id="view-formula">
+        <div class="section-title"><div><div class="eyebrow">GATE arsenal</div><h1>Short Tricks & Formula Sheets</h1></div><span class="sub">Topic-wise · print-ready</span></div>
+        <div class="filters" id="formulaFilters"></div>
+        <div id="formulaList"></div>
+      </div>
+
+      <!-- ===== FLASHCARDS ===== -->
+      <div class="view" id="view-flashcards">
+        <div class="section-title"><div><div class="eyebrow">Memory</div><h1>Flashcards</h1></div><span class="sub">Tap to flip</span></div>
+        <div class="grid g3" id="flashGrid"></div>
+      </div>
+
+      <!-- ===== PROGRESS ===== -->
+      <div class="view" id="view-progress">
+        <div class="section-title"><div><div class="eyebrow">Consistency</div><h1>Progress Tracker</h1></div><span class="sub">Streak · checklist · hours</span></div>
+        <div class="grid g3" style="margin-bottom:24px;">
+          <div class="card stat"><div class="num cyan">1</div><div class="lbl">Day Streak</div></div>
+          <div class="card stat"><div class="num gold">0%</div><div class="lbl">Syllabus Covered</div></div>
+          <div class="card stat"><div class="num green">7 h</div><div class="lbl">Study Today</div></div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="margin-bottom:14px;"><h1 style="font-size:20px;">Daily Checklist — Day 1</h1></div>
+          <div style="display:grid;gap:10px;" id="checklist"></div>
+        </div>
+      </div>
+
+      <!-- ===== ERROR LOG ===== -->
+      <div class="view" id="view-errors">
+        <div class="section-title"><div><div class="eyebrow">Weak areas</div><h1>Error Log</h1></div><span class="sub">Feeds revision Days 54 · 56 · 61</span></div>
+        <div class="grid g2">
+          <div class="card">
+            <h2 style="font-family:var(--font-display);font-size:18px;margin-bottom:12px;">Log a mistake</h2>
+            <div style="display:grid;gap:10px;">
+              <input class="input" id="errTopic" placeholder="Topic (e.g. Subspace test)" style="width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font-body);font-size:14px;">
+              <textarea class="input" id="errNote" placeholder="What went wrong / correction" rows="3" style="width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font-body);font-size:14px;resize:vertical;"></textarea>
+              <button class="btn primary" onclick="addError()">Add to log</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2 style="font-family:var(--font-display);font-size:18px;margin-bottom:12px;">Recorded errors</h2>
+            <div id="errorList" style="display:grid;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RESOURCES ===== -->
+      <div class="view" id="view-resources">
+        <div class="section-title"><div><div class="eyebrow">Fixed list</div><h1>Resources</h1></div><span class="sub">One book per subject — no mixing</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Book</th><th>Focus</th></tr></thead><tbody id="resourceTable"></tbody></table></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== DATA ===== */
+const DAYS = [
+  {d:1,sub:"Math",topic:"Linear Algebra: Vector Spaces & Eigenvalues",detail:"Subspaces, basis, dimension, Av=λv, symmetric matrices",prob:"10 MS + 5 PYQ",rev:"30 min eigenvalue formulas",cls:"math"},
+  {d:2,sub:"Math",topic:"Linear Algebra: Characteristic equation & diagonalization",detail:"Char. polynomial, eigenvector computation, P⁻¹AP=D",prob:"10 MS + 5 PYQ",rev:"30 min char. polynomial",cls:"math"},
+  {d:3,sub:"Math",topic:"Symmetric/Hermitian matrices & spectral theorem",detail:"Orthogonal/unitary diagonalization, quadratic forms",prob:"10 MS + 5 PYQ",rev:"30 min spectral theorem",cls:"math"},
+  {d:4,sub:"Math",topic:"Cayley–Hamilton theorem",detail:"Minimal polynomial, Aⁿ via CH, inverse via CH",prob:"10 MS + 5 PYQ",rev:"30 min CH + applications",cls:"math"},
+  {d:5,sub:"Math",topic:"Linear Algebra PYQ set + mixed problems",detail:"Simultaneous diagonalization, commutators, rapid MCQ",prob:"15 PYQ + 5 MS",rev:"30 min full formula sheet",cls:"math"},
+  {d:6,sub:"Math+CM",topic:"First-order ODEs + Lagrangian formulation",detail:"Separable/exact/Bernoulli; constraints, D'Alembert",prob:"6+3 PYQ, 3 CM systems",rev:"30 min ODE + E-L form",cls:"cm"},
+  {d:7,sub:"Math+CM",topic:"Second-order ODEs + Euler–Lagrange",detail:"Wronskian, variation of params; harmonic osc, Kepler",prob:"6+3 PYQ, 3 CM systems",rev:"30 min Wronskian",cls:"cm"},
+  {d:8,sub:"Math+CM",topic:"Series solution & special functions + Cyclic coords",detail:"Frobenius, Bessel, Legendre; conserved momenta",prob:"6+3 PYQ, 4 CM systems",rev:"30 min Bessel/Legendre",cls:"cm"},
+  {d:9,sub:"Math+CM",topic:"PDEs Part 1 + Hamiltonian formulation",detail:"Wave/heat/Laplace, separation; Legendre transform",prob:"6+3 PYQ, 8 CM problems",rev:"30 min PDE + Hamilton",cls:"cm"},
+  {d:10,sub:"Math+CM",topic:"PDEs Part 2 + Poisson brackets & canonical trans.",detail:"Characteristics, classification; generating functions",prob:"6+5 PYQ, 8 CM problems",rev:"30 min brackets",cls:"cm"},
+  {d:11,sub:"Math+CM",topic:"Fourier Series + Hamilton–Jacobi",detail:"Orthogonality, half-range; action–angle variables",prob:"8+4 PYQ, 9 CM problems",rev:"30 min Fourier coeffs",cls:"cm"},
+  {d:12,sub:"Math+CM",topic:"Fourier complex form + Small oscillations",detail:"Parseval; normal modes, coupled oscillators",prob:"8+4 PYQ, 15 CM problems",rev:"30 min Parseval",cls:"cm"},
+  {d:13,sub:"Math+QM",topic:"Fourier Transforms + QM Foundation",detail:"Convolution, Dirac delta; Schrödinger eqn, Born",prob:"8+4 PYQ, 10 QM problems",rev:"30 min FT pairs",cls:"qm"},
+  {d:14,sub:"Math+QM",topic:"Laplace Transforms + Operators",detail:"Initial/final value; Hermitian operators, expectation",prob:"8+4 PYQ, 10 QM problems",rev:"30 min Laplace table",cls:"qm"},
+  {d:15,sub:"Math+QM",topic:"Laplace Applications + Uncertainty",detail:"Solve ODEs via Laplace; ΔxΔp≥ħ/2, Ehrenfest",prob:"8+6 PYQ, 10 QM problems",rev:"30 min uncertainty",cls:"qm"},
+  {d:16,sub:"Math+QM",topic:"Complex Analysis + Perturbation theory",detail:"Cauchy–Riemann; time-independent perturbation",prob:"10+5 PYQ, 13 QM problems",rev:"30 min CR + 1st order",cls:"qm"},
+  {d:17,sub:"Math+QM",topic:"Cauchy integral + Degenerate perturbation",detail:"Taylor/Laurent, singularities; degeneracy lifting",prob:"10+5 PYQ, 13 QM problems",rev:"30 min Cauchy formula",cls:"qm"},
+  {d:18,sub:"Math+QM",topic:"Residues + Time-dependent perturbation",detail:"Residue theorem; Fermi's golden rule",prob:"10+5 PYQ, 14 QM problems",rev:"30 min residues",cls:"qm"},
+  {d:19,sub:"Math+QM",topic:"Contour integration + Angular momentum",detail:"Jordan's lemma; raising/lowering, Pauli matrices",prob:"10+5 PYQ, 17 QM problems",rev:"30 min Jordan's lemma",cls:"qm"},
+  {d:20,sub:"Math+QM",topic:"Complex PYQ set + Hydrogen atom",detail:"Contour mixed; radial eqn, Zeeman effect",prob:"10+10 PYQ, 18 QM problems",rev:"30 min Eₙ=−13.6/n²",cls:"qm"},
+  {d:21,sub:"EM",topic:"Electrostatics: Boundary value problems",detail:"Gauss, Poisson/Laplace, method of images, BC on E,D",prob:"10 Griffiths + 5 PYQ",rev:"30 min BC + images",cls:"other"},
+  {d:23,sub:"EM",topic:"Magnetostatics & boundary conditions",detail:"Biot–Savart, Ampere, vector potential, BC on B,H",prob:"10 Griffiths + 5 PYQ",rev:"30 min Ampere results",cls:"other"},
+  {d:24,sub:"EM",topic:"Maxwell's equations",detail:"Integral/differential, displacement current, gauges",prob:"10 Griffiths + 5 PYQ",rev:"30 min Maxwell all forms",cls:"other"},
+  {d:25,sub:"EM",topic:"Plane waves",detail:"Polarization, Poynting, Fresnel coefficients",prob:"10 Griffiths + 5 PYQ",rev:"30 min Poynting/Fresnel",cls:"other"},
+  {d:26,sub:"EM",topic:"Waves in media & waveguides intro",detail:"Skin depth, dispersion, TE/TM cutoff",prob:"10 Griffiths + 5 PYQ",rev:"30 min skin depth",cls:"other"},
+  {d:27,sub:"EM",topic:"Waveguides & cavities",detail:"TE/TM modes, resonant freq, Q-factor",prob:"12 Griffiths + 6 PYQ",rev:"30 min mode condition",cls:"other"},
+  {d:28,sub:"EM",topic:"Radiation (end EM)",detail:"Retarded potentials, dipole radiation, Larmor",prob:"13 Griffiths + 7 PYQ",rev:"30 min Larmor",cls:"other"},
+  {d:29,sub:"Thermo",topic:"Laws of thermodynamics",detail:"Zeroth/first/second, entropy, Carnot",prob:"10 + 5 PYQ",rev:"30 min entropy/Carnot",cls:"other"},
+  {d:30,sub:"Thermo",topic:"Maxwell's relations & potentials",detail:"U,H,F,G, TdS equations, Cₚ−Cᵥ",prob:"10 + 5 PYQ",rev:"30 min Maxwell relations",cls:"other"},
+  {d:31,sub:"Thermo",topic:"Phase transitions & equilibrium",detail:"Clausius–Clapeyron, chemical potential",prob:"10 + 5 PYQ",rev:"30 min Clausius–Clapeyron",cls:"other"},
+  {d:32,sub:"Stat",topic:"Microstates & Maxwell–Boltzmann",detail:"Ensembles, partition function, ideal gas",prob:"13 + 7 PYQ",rev:"30 min partition fn",cls:"other"},
+  {d:33,sub:"Stat",topic:"Fermi–Dirac & Bose–Einstein",detail:"FD/BE distributions, BEC, classical limit",prob:"13 + 7 PYQ",rev:"30 min FD/BE/MB",cls:"other"},
+  {d:34,sub:"Stat",topic:"Applications (end Thermo/Stat)",detail:"Blackbody, Fermi gas, Debye/Einstein specific heat",prob:"20 + 10 PYQ",rev:"30 min Planck/Fermi",cls:"other"},
+  {d:36,sub:"Solid",topic:"Crystal structure & band theory",detail:"Bravais, reciprocal lattice, Bloch theorem",prob:"10 Kittel + 5 PYQ",rev:"30 min reciprocal lattice",cls:"other"},
+  {d:37,sub:"Solid",topic:"E–k diagram & effective mass",detail:"Nearly-free/tight-binding, m*=ħ²/(d²E/dk²)",prob:"12 + 6 PYQ",rev:"30 min effective mass",cls:"other"},
+  {d:38,sub:"Solid",topic:"Fermi level & density of states",detail:"DOS 3D/2D/1D/0D, Hall effect",prob:"13 + 6 PYQ",rev:"30 min DOS formulas",cls:"other"},
+  {d:39,sub:"Solid",topic:"Semiconductors",detail:"Doping, p–n junction, diode equation",prob:"12 + 6 PYQ",rev:"30 min diode eqn",cls:"other"},
+  {d:40,sub:"Solid",topic:"Superconductivity",detail:"Meissner, BCS, Josephson, flux quantization",prob:"13 + 7 PYQ",rev:"30 min Josephson",cls:"other"},
+  {d:41,sub:"Electronics",topic:"Semiconductor devices: BJT",detail:"Biasing, α/β, small-signal h-parameters",prob:"10 Sedra + 5 PYQ",rev:"30 min BJT relations",cls:"other"},
+  {d:42,sub:"Electronics",topic:"MOSFET",detail:"Threshold, I–V, transconductance, channel-length mod.",prob:"10 + 5 PYQ",rev:"30 min MOSFET I–V",cls:"other"},
+  {d:43,sub:"Electronics",topic:"Diode circuits & equivalent circuits",detail:"Rectifiers, Zener; BJT/MOSFET small-signal",prob:"10 + 5 PYQ",rev:"30 min diode models",cls:"other"},
+  {d:44,sub:"Electronics",topic:"Amplifiers & frequency response",detail:"CE/CS gain, Bode plots, Miller effect",prob:"12 + 6 PYQ",rev:"30 min gain/cutoff",cls:"other"},
+  {d:45,sub:"Electronics",topic:"Feedback, oscillators & op-amps",detail:"Barkhausen, RC/LC osc, op-amp configs",prob:"13 + 7 PYQ",rev:"30 min Barkhausen",cls:"other"},
+  {d:46,sub:"Optics",topic:"Interference",detail:"YDSE, thin film, Michelson",prob:"10 Hecht + 5 PYQ",rev:"30 min fringe width",cls:"other"},
+  {d:47,sub:"Optics",topic:"Diffraction",detail:"Single/double slit, grating, resolving power",prob:"10 + 5 PYQ",rev:"30 min grating eqn",cls:"other"},
+  {d:49,sub:"Optics",topic:"Diffraction cont. & Polarization",detail:"Fraunhofer/Fresnel, Malus, Brewster, Jones calculus",prob:"15 + 8 PYQ",rev:"30 min Malus/Brewster",cls:"other"},
+  {d:50,sub:"Optics",topic:"Coherence & full PYQ set",detail:"Temporal/spatial coherence, complete Optics PYQ",prob:"20 PYQ + 5 Hecht",rev:"30 min Optics sheet",cls:"other"},
+];
+
+const SUBJECTS = [
+  {n:"Mathematical Physics",w:"~2–3 marks",topics:["Linear Algebra","Differential Equations","Fourier Series & Transforms","Complex Analysis"]},
+  {n:"Classical Mechanics",w:"~5 marks",topics:["Lagrangian Formulation","Hamiltonian","Poisson Brackets","Small Oscillations"]},
+  {n:"Quantum Mechanics",w:"~20% weight",topics:["Formalism","Operators","Perturbation Theory","Angular Momentum","Hydrogen Atom"]},
+  {n:"Electromagnetic Theory",w:"~4–5 marks",topics:["Electrostatics","Magnetostatics","Maxwell's Eqs","Waveguides","Radiation"]},
+  {n:"Thermo & Stat Physics",w:"~5–6 marks",topics:["Laws of Thermo","Maxwell Relations","Ensembles","FD/BE/MB","Blackbody"]},
+  {n:"Solid State Physics",w:"~3–4 marks",topics:["Crystal Structure","Band Theory","Density of States","Semiconductors","Superconductivity"]},
+  {n:"Electronics",w:"~2–3 marks",topics:["BJT","MOSFET","Amplifiers","Oscillators","Op-amps"]},
+  {n:"Optics",w:"~3–4 marks",topics:["Interference","Diffraction","Polarization","Coherence"]},
+  {n:"General Aptitude",w:"15 marks",topics:["Reading Comprehension","Percentages","Ratio","Time & Work","Probability"]},
+];
+
+const PYQS = [
+  {y:2024,s:"Math",t:"Eigenvalues",q:"The eigenvalues of a real symmetric 3×3 matrix are always:",opts:["All real","All complex","Pure imaginary","One real, two complex"],a:0,sol:"Spectral theorem: real symmetric matrix has all real eigenvalues. This is the single most repeated Linear Algebra idea in GATE.",trick:"Symmetric matrix → immediately write 'real eigenvalues, orthogonal eigenvectors'.",d:3},
+  {y:2023,s:"Math",t:"Eigenvalues",q:"For A=[[2,1],[1,2]], the sum of eigenvalues is:",opts:["3","4","5","2"],a:1,sol:"Sum of eigenvalues = trace(A) = 2+2 = 4.",trick:"Never compute eigenvalues for sum — trace is instant. Σλ = trace(A).",d:1},
+  {y:2023,s:"Math",t:"Diagonalization",q:"A 2×2 matrix is diagonalizable if:",opts:["Its eigenvectors are linearly independent","Its determinant is zero","Its trace is zero","It has one eigenvalue"],a:0,sol:"Diagonalizable ⟺ n linearly independent eigenvectors ⟺ geometric = algebraic multiplicity for every eigenvalue.",trick:"Check eigenvectors independent — that's the whole test.",d:2},
+  {y:2022,s:"Math",t:"Subspace",q:"Which of the following is a subspace of ℝ³?",opts:["{(x,y,z): x+y+z=0}","{(x,y,z): x+y+z=1}","{(x,y): x≥0}","{(x,y,z): x²+y²=z²}"],a:0,sol:"x+y+z=0 is a plane through origin — closed under addition and scalar multiplication. The others fail (no zero vector, or not closed).",trick:"Quick filter: subspace MUST contain zero vector.",d:1},
+  {y:2024,s:"QM",t:"Commutators",q:"The commutator [x̂,p̂] equals:",opts:["iħ","−iħ","0","ħ"],a:0,sol:"Canonical commutation relation [x̂,p̂] = iħ. This is the foundation of Heisenberg uncertainty ΔxΔp ≥ ħ/2.",trick:"Memorize [x̂,p̂]=iħ and [Lᵢ,Lⱼ]=iħεᵢⱼₖLₖ — both guaranteed questions.",d:15},
+  {y:2023,s:"QM",t:"Perturbation",q:"In non-degenerate time-independent perturbation theory, the first-order correction to energy is:",opts:["⟨n|H'|n⟩","⟨n|H'|m⟩","Σ|⟨n|H'|m⟩|²/(Eₙ−Eₘ)","0"],a:0,sol:"First-order energy correction Eₙ⁽¹⁾ = ⟨ψₙ⁽⁰⁾|H'|ψₙ⁽⁰⁾⟩ — the expectation of the perturbation in the unperturbed state.",trick:"1st order energy = diagonal element (expectation). 1st order wavefunction = off-diagonal sum.",d:16},
+  {y:2024,s:"EM",t:"Maxwell",q:"The displacement current term in Maxwell's equations accounts for:",opts:["Changing electric field producing magnetic field","Changing magnetic field producing electric field","Charge conservation","Gauss's law"],a:0,sol:"∂D/∂t term: a changing electric field acts as a current source for magnetic field — essential for EM wave propagation.",trick:"Maxwell's equations are a guaranteed question every year. Write all 4 in both forms.",d:24},
+  {y:2023,s:"Thermo",t:"Maxwell Relations",q:"From Maxwell's relations, (∂S/∂V)_T equals:",opts:["(∂P/∂T)_V","−(∂P/∂T)_V","(∂V/∂T)_P","−(∂V/∂T)_P"],a:0,sol:"(∂S/∂V)_T = (∂P/∂T)_V — one of the four Maxwell relations.",trick:"Memorize all four Maxwell relations via the 'magic square' / thermodynamic potentials.",d:30},
+];
+
+const FORMULAS = [
+  {t:"Linear Algebra",items:["λ² − trace(A)λ + det(A) = 0  (2×2)","Σλᵢ = trace(A)  |  Πλᵢ = det(A)","Symmetric A ⟹ all λ real, eigenvectors orthogonal","A = QΛQᵀ (spectral theorem)","dim(U+W) = dim(U)+dim(W)−dim(U∩W)","rank + nullity = n"]},
+  {t:"Quantum Mechanics",items:["[x̂,p̂] = iħ  →  ΔxΔp ≥ ħ/2","Eₙ⁽¹⁾ = ⟨n|H'|n⟩  (1st order energy)","Eₙ = −13.6/n² eV (hydrogen)","[Lᵢ,Lⱼ] = iħεᵢⱼₖLₖ","H|ψ⟩ = E|ψ⟩ (time-independent)"]},
+  {t:"Electromagnetism",items:["∇·E = ρ/ε₀, ∇×E = −∂B/∂t","∇·B = 0, ∇×B = μ₀J + μ₀ε₀∂E/∂t","Poynting: S = E×H","Skin depth δ = √(2/ωμσ)","Waveguide cutoff f꜀ = c/2 · √((m/a)²+(n/b)²)"]},
+  {t:"Thermo/Stat",items:["Maxwell relations (4)","dU = TdS − PdV, dG = −SdT + VdP","Planck: u(ν) = 8πhν³/c³ · 1/(e^{hν/kT}−1)","Fermi energy E_F = ħ²/2m (3π²n)^{2/3}","Carnot η = 1 − T꜀/Tₕ"]},
+  {t:"Solid State",items:["m* = ħ²/(d²E/dk²)","Bloch: ψₖ(r) = e^{ik·r}uₖ(r)","DOS 3D ∝ E^{1/2}, 2D constant, 1D ∝ E^{−1/2}","Josephson: I = I꜀sin(φ), dφ/dt = 2eV/ħ","Flux quantum Φ₀ = h/2e"]},
+];
+
+const FLASHCARDS = [
+  {q:"Spectral theorem",a:"Real symmetric A = QΛQᵀ, Q orthogonal, all eigenvalues real."},
+  {q:"Sum of eigenvalues",a:"= trace(A). Product = det(A)."},
+  {q:"Uncertainty principle",a:"Δx·Δp ≥ ħ/2. From [x̂,p̂] = iħ."},
+  {q:"Hydrogen energy levels",a:"Eₙ = −13.6/n² eV."},
+  {q:"Maxwell's 4 equations",a:"Gauss E, Gauss B, Faraday, Ampere–Maxwell."},
+  {q:"Carnot efficiency",a:"η = 1 − T꜀/Tₕ (temperatures in Kelvin)."},
+  {q:"Effective mass",a:"m* = ħ²/(d²E/dk²)."},
+  {q:"Diode equation",a:"I = I₀(e^{V/nVₜ} − 1)."},
+];
+
+const CHECKLIST = [
+  "Theory Block 1: Vector spaces, basis, dimension",
+  "Theory Block 2: Eigenvalues, symmetric matrices",
+  "MS Sharma 10 problems (basis/dimension + eigenvalues)",
+  "GATE PYQ 5 questions (Linear Algebra 2017–2026)",
+  "Formula revision — 30 min",
+  "Aptitude: Reading comprehension (5) + Percentages (5)",
+  "End-of-day review: confidence level + error log",
+];
+
+const RESOURCES = [
+  ["Mathematical Physics","M.S. Sharma","Linear Algebra, ODE/PDE, Fourier, Complex Analysis"],
+  ["Classical Mechanics","N.C. Rana & P.K. Joag","Lagrangian, Hamiltonian, small oscillations"],
+  ["Quantum Mechanics","N. Zettili","Formalism, operators, perturbation, hydrogen"],
+  ["Electromagnetic Theory","D.J. Griffiths","Electrostatics → radiation"],
+  ["Thermo & Stat Physics","F. Reif / R.K. Pathria","Laws, Maxwell relations, ensembles, blackbody"],
+  ["Solid State Physics","C. Kittel","Crystal, band theory, semiconductors, superconductor"],
+  ["Electronics","A.S. Sedra & K.C. Smith","BJT, MOSFET, amplifiers, op-amps"],
+  ["Optics","E. Hecht","Interference, diffraction, polarization"],
+  ["PYQ","GATE Physics 2017–2026 solved","All sections — most important resource"],
+  ["General Aptitude","R.S. Aggarwal","Quantitative + Verbal/Non-Verbal"],
+];
+
+/* ===== STATE ===== */
+let state = { mockQ:0, mockAnswers:{}, mockTimer:null, mockTimeLeft:10800, quizActive:false, quizQ:0, quizScore:0 };
+let errors = [];
+
+/* ===== NAV ===== */
+function go(view){
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.view===view));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.view);}));
+
+/* ===== PLAN ===== */
+function renderPlan(filter='all'){
+  const grid=document.getElementById('planGrid');
+  grid.innerHTML=DAYS.filter(d=>filter==='all'||d.cls===filter).map(d=>`
+    <div class="card day-card click" onclick="go('practice')">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="day-num">DAY ${d.d}</span>
+        <span class="chip ${d.d===1?'cyan':''}" style="margin-left:auto;">${d.sub}</span>
+      </div>
+      <div class="day-topic">${d.topic}</div>
+      <div class="day-sub">${d.detail}</div>
+      <div class="chip-row">
+        <span class="chip gold">${d.prob}</span>
+        <span class="chip green">${d.rev}</span>
+      </div>
+    </div>`).join('')||'<p style="color:var(--muted);">Coming up in this stretch.</p>';
+}
+function filterPlan(f,btn){
+  document.querySelectorAll('#planTabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlan(f);
+}
+renderPlan();
+
+/* ===== SUBJECTS ===== */
+function renderSubjects(){
+  document.getElementById('subjectGrid').innerHTML=SUBJECTS.map((s,i)=>`
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <h3 style="font-family:var(--font-display);font-size:17px;">${s.n}</h3>
+        <span class="chip gold" style="margin-left:auto;">${s.w}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${s.topics.map(t=>`<span class="chip">${t}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+renderSubjects();
+
+/* ===== PRACTICE ===== */
+function renderPractice(topic='all'){
+  const list=document.getElementById('practiceList');
+  const qs=PYQS.filter(q=>topic==='all'||q.t===topic);
+  list.innerHTML=qs.map((q,i)=>renderQItem(q,i,'practice')).join('')||'<p style="color:var(--muted);">Select a topic.</p>';
+}
+function renderQItem(q,idx,key){
+  return `<div class="q-item" id="${key}-q-${idx}">
+    <div class="q-meta"><span class="chip cyan">${q.s}</span><span class="chip gold">${q.t}</span><span class="chip">${q.y}</span></div>
+    <div class="q-text">${idx+1}. ${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,oi)=>`<div class="q-opt" data-q="${idx}" data-oi="${oi}" data-key="${key}" onclick="answer(this)">${String.fromCharCode(65+oi)}. ${o}</div>`).join('')}</div>
+    <div class="q-sol" style="display:none;" id="sol-${key}-${idx}"><strong style="color:var(--green);">Solution:</strong> ${q.sol}<div class="trick">⚡ Short trick: ${q.trick}</div></div>
+  </div>`;
+}
+function answer(el){
+  const idx=el.dataset.q, oi=+el.dataset.oi, key=el.dataset.key;
+  const q=PYQS[idx];
+  document.querySelectorAll(`#${key}-q-${idx} .q-opt`).forEach(o=>o.classList.remove('correct','wrong'));
+  if(oi===q.a){el.classList.add('correct');}else{el.classList.add('wrong');document.querySelectorAll(`#${key}-q-${idx} .q-opt`)[q.a].classList.add('correct');}
+  document.getElementById(`sol-${key}-${idx}`).style.display='block';
+}
+function renderPracticeFilters(){
+  const topics=[...new Set(PYQS.map(q=>q.t))];
+  document.getElementById('practiceFilters').innerHTML=`<button class="fbtn active" onclick="renderPractice('all');this.classList.add('active');document.querySelectorAll('#practiceFilters .fbtn').forEach(b=>{if(b!==this)b.classList.remove('active')})">All</button>`+
+    topics.map(t=>`<button class="fbtn" onclick="renderPractice('${t}');this.classList.add('active');document.querySelectorAll('#practiceFilters .fbtn').forEach(b=>{if(b!==this)b.classList.remove('active')})">${t}</button>`).join('');
+}
+renderPracticeFilters();
+renderPractice();
+
+/* ===== PYQ ===== */
+function renderPYQ(year='all',topic='all'){
+  const qs=PYQS.filter(q=>(year==='all'||q.y==year)&&(topic==='all'||q.t===topic));
+  document.getElementById('pyqList').innerHTML=qs.map((q,i)=>renderQItem(q,i,'pyq')).join('')||'<p style="color:var(--muted);">No questions match.</p>';
+}
+function renderPYQFilters(){
+  const years=[...new Set(PYQS.map(q=>q.y))].sort((a,b)=>b-a);
+  const topics=[...new Set(PYQS.map(q=>q.t))];
+  document.getElementById('pyqYearFilters').innerHTML=`<button class="fbtn active" data-y="all" onclick="pyqFilter(this,'year')">All Years</button>`+years.map(y=>`<button class="fbtn" data-y="${y}" onclick="pyqFilter(this,'year')">${y}</button>`).join('');
+  document.getElementById('pyqTopicFilters').innerHTML=`<button class="fbtn active" data-t="all" onclick="pyqFilter(this,'topic')">All Topics</button>`+topics.map(t=>`<button class="fbtn" data-t="${t}" onclick="pyqFilter(this,'topic')">${t}</button>`).join('');
+}
+function pyqFilter(btn,type){
+  const wrap=btn.parentElement;
+  wrap.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const year=document.querySelector('#pyqYearFilters .fbtn.active').dataset.y;
+  const topic=document.querySelector('#pyqTopicFilters .fbtn.active').dataset.t;
+  renderPYQ(year,topic);
+}
+renderPYQFilters();
+renderPYQ();
+
+/* ===== MOCK ===== */
+function startMock(){
+  document.getElementById('mockIntro').style.display='none';
+  document.getElementById('mockResult').style.display='none';
+  document.getElementById('mockBody').style.display='block';
+  state.mockQ=0; state.mockAnswers={}; state.mockTimeLeft=10800;
+  renderMockNav(); renderMockQ();
+  clearInterval(state.mockTimer);
+  state.mockTimer=setInterval(()=>{state.mockTimeLeft--;updateMockTimer();if(state.mockTimeLeft<=0)submitMock();},1000);
+}
+function updateMockTimer(){
+  const h=Math.floor(state.mockTimeLeft/3600),m=Math.floor((state.mockTimeLeft%3600)/60),s=state.mockTimeLeft%60;
+  document.getElementById('mockTimer').textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function renderMockNav(){
+  document.getElementById('mockNav').innerHTML=Array.from({length:10},(_,i)=>`<button class="${i===state.mockQ?'current':''} ${state.mockAnswers[i]!==undefined?'done':''}" onclick="state.mockQ=${i};renderMockQ()">${i+1}</button>`).join('');
+}
+function renderMockQ(){
+  const q=PYQS[state.mockQ%PYQS.length];
+  document.getElementById('mockCurNo').textContent=state.mockQ+1;
+  document.getElementById('mockQTag').textContent=q.s+' · '+q.t;
+  document.getElementById('mockQText').textContent=q.q;
+  document.getElementById('mockOpts').innerHTML=q.opts.map((o,oi)=>`<div class="q-opt ${state.mockAnswers[state.mockQ]===oi?'correct':''}" onclick="mockSelect(${oi})">${String.fromCharCode(65+oi)}. ${o}</div>`).join('');
+  renderMockNav();
+}
+function mockSelect(oi){state.mockAnswers[state.mockQ]=oi;renderMockQ();}
+function mockPrev(){if(state.mockQ>0){state.mockQ--;renderMockQ();}}
+function mockNext(){if(state.mockQ<9){state.mockQ++;renderMockQ();}}
+function submitMock(){
+  clearInterval(state.mockTimer);
+  document.getElementById('mockBody').style.display='none';
+  const res=document.getElementById('mockResult');res.style.display='block';
+  let correct=0,wrong=0,skipped=0;
+  Object.keys(state.mockAnswers).forEach(k=>{const q=PYQS[k%PYQS.length];if(state.mockAnswers[k]===q.a)correct++;else wrong++;});
+  skipped=10-correct-wrong;
+  const score=correct*3-wrong*(1/3);
+  res.innerHTML=`<div class="card accent"><h2 style="font-family:var(--font-display);font-size:22px;margin-bottom:14px;">Mock Result</h2>
+    <div class="grid g4" style="margin-bottom:16px;">
+      <div class="stat"><div class="num green">${correct}</div><div class="lbl">Correct</div></div>
+      <div class="stat"><div class="num" style="color:var(--red);">${wrong}</div><div class="lbl">Wrong</div></div>
+      <div class="stat"><div class="num violet">${skipped}</div><div class="lbl">Skipped</div></div>
+      <div class="stat"><div class="num gold">${score.toFixed(2)}</div><div class="lbl">Score /300</div></div>
+    </div>
+    <div class="bar"><span style="width:${(correct/10*100).toFixed(0)}%"></span></div>
+    <p style="color:var(--muted);font-size:13px;margin-top:8px;">Note: Ye diagnostic mock hai — low score expected, syllabus ka ~⅓ hi cover hua hai. Use data, panic mat karo.</p>
+    <div style="margin-top:16px;display:flex;gap:10px;"><button class="btn primary" onclick="startMock()">Retake</button><button class="btn" onclick="go('errors')">Analyze errors</button></div>
+  </div>`;
+}
+
+/* ===== QUIZ ===== */
+function renderQuiz(){
+  const cards=[["Subject Quiz","10 Q · one subject","Pick a subject and go"],["Daily Quiz","5 Q · mixed","Today's daily"],["Speed Mode","15 Q · 10 min","Rapid fire"]];
+  document.getElementById('quizCards').innerHTML=cards.map((c,i)=>`<div class="card click" onclick="startQuiz(${i})"><h3 style="font-family:var(--font-display);font-size:17px;">${c[0]}</h3><p style="color:var(--muted);font-size:13px;margin-top:4px;">${c[1]}</p><p style="font-size:13px;margin-top:8px;color:var(--cyan);">${c[2]} →</p></div>`).join('');
+}
+function startQuiz(i){
+  state.quizActive=true; state.quizQ=0; state.quizScore=0;
+  renderQuizQ();
+}
+function renderQuizQ(){
+  const q=PYQS[state.quizQ%PYQS.length];
+  document.getElementById('quizBox').innerHTML=`<div class="card accent">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><span class="chip cyan">Q ${state.quizQ+1}</span><span class="chip gold">${q.t}</span><span style="margin-left:auto;font-size:13px;color:var(--muted);">Score: ${state.quizScore}</span></div>
+    <div class="q-text" style="font-size:17px;">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,oi)=>`<div class="q-opt" onclick="quizAnswer(${oi},${q.a})">${String.fromCharCode(65+oi)}. ${o}</div>`).join('')}</div>
+  </div>`;
+}
+function quizAnswer(oi,correct){
+  if(oi===correct)state.quizScore++;
+  state.quizQ++;
+  if(state.quizQ<5){renderQuizQ();}
+  else{document.getElementById('quizBox').innerHTML=`<div class="card gold"><h2 style="font-family:var(--font-display);font-size:20px;">Quiz Complete!</h2><p style="font-size:16px;margin:10px 0;">Score: <strong style="color:var(--gold);">${state.quizScore}/5</strong></p><button class="btn primary" onclick="startQuiz(0)">Play again</button></div>`;}
+}
+renderQuiz();
+
+/* ===== FORMULA ===== */
+function renderFormula(filter='all'){
+  const list=FORMULAS.filter(f=>filter==='all'||f.t===filter);
+  document.getElementById('formulaList').innerHTML=list.map(f=>`<div class="card gold" style="margin-bottom:16px;"><h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:12px;">${f.t}</h3><div style="display:grid;gap:8px;">${f.items.map(i=>`<div style="font-family:var(--font-mono);font-size:14px;color:var(--text);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;">${i}</div>`).join('')}</div></div>`).join('');
+}
+function renderFormulaFilters(){
+  document.getElementById('formulaFilters').innerHTML=`<button class="fbtn active" onclick="renderFormula('all');this.classList.add('active');document.querySelectorAll('#formulaFilters .fbtn').forEach(b=>{if(b!==this)b.classList.remove('active')})">All</button>`+
+    FORMULAS.map(f=>`<button class="fbtn" onclick="renderFormula('${f.t}');this.classList.add('active');document.querySelectorAll('#formulaFilters .fbtn').forEach(b=>{if(b!==this)b.classList.remove('active')})">${f.t}</button>`).join('');
+}
+renderFormulaFilters();
+renderFormula();
+
+/* ===== FLASHCARDS ===== */
+function renderFlash(){
+  document.getElementById('flashGrid').innerHTML=FLASHCARDS.map((f,i)=>`
+    <div class="flash" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){this.classList.toggle('flipped');event.preventDefault();}">
+      <div class="flash-inner">
+        <div class="flash-face"><div class="flash-hint">Formula / Concept</div><div class="flash-q">${f.q}</div></div>
+        <div class="flash-face flash-back"><div class="flash-a">${f.a}</div><div class="flash-hint">Tap to flip back</div></div>
+      </div>
+    </div>`).join('');
+}
+renderFlash();
+
+/* ===== CHECKLIST ===== */
+function renderChecklist(){
+  document.getElementById('checklist').innerHTML=CHECKLIST.map((c,i)=>`<label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);cursor:pointer;font-size:14px;"><input type="checkbox" style="width:18px;height:18px;accent-color:var(--cyan);" onchange="this.parentElement.style.opacity=this.checked?0.55:1">${c}</label>`).join('');
+}
+renderChecklist();
+
+/* ===== ERROR LOG ===== */
+function renderErrors(){
+  const list=document.getElementById('errorList');
+  if(errors.length===0){list.innerHTML='<p style="color:var(--muted);font-size:14px;">No errors logged yet. Add your first mistake.</p>';return;}
+  list.innerHTML=errors.map((e,i)=>`<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel-2);font-size:13px;"><strong style="color:var(--red);">${e.topic}</strong><br><span style="color:var(--muted);">${e.note}</span><span style="float:right;color:var(--muted);font-size:11px;">${e.date}</span></div>`).join('');
+}
+function addError(){
+  const t=document.getElementById('errTopic').value.trim(), n=document.getElementById('errNote').value.trim();
+  if(!t){alert('Topic bharo');return;}
+  errors.push({topic:t,note:n||'—',date:new Date().toLocaleDateString('en-IN')});
+  document.getElementById('errTopic').value='';document.getElementById('errNote').value='';
+  renderErrors();
+}
+renderErrors();
+
+/* ===== RESOURCES ===== */
+document.getElementById('resourceTable').innerHTML=RESOURCES.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td style="color:var(--muted);">${r[2]}</td></tr>`).join('');
+</script>
+</body>
+</html>

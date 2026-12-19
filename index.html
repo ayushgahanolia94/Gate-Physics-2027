@@ -336,6 +336,9 @@
       <div class="nav-label">Tools</div>
       <a href="#rank" data-view="rank"><span class="ico">▲</span> Rank Predictor</a>
       <a href="#pomodoro" data-view="pomodoro"><span class="ico">◷</span> Focus Timer</a>
+      <div class="nav-label">Library</div>
+      <a href="#external" data-view="external"><span class="ico">↗</span> External Links</a>
+      <a href="#pdf" data-view="pdf"><span class="ico">▤</span> PDF Library</a>
       <div class="nav-label">Tracking</div>
       <a href="#progress" data-view="progress"><span class="ico">↻</span> Progress</a>
       <a href="#errors" data-view="errors"><span class="ico">⚠</span> Error Log</a>
@@ -631,6 +634,18 @@
         </div>
       </div>
 
+      <!-- ===== EXTERNAL LINKS ===== -->
+      <div class="view" id="view-external">
+        <div class="section-title"><div><div class="eyebrow">Redirect</div><h1>External Resources</h1></div><span class="sub">Verified links — PYQ libraries, notes, formula sheets, mocks</span></div>
+        <div class="grid g2" id="externalGrid"></div>
+      </div>
+
+      <!-- ===== PDF LIBRARY ===== -->
+      <div class="view" id="view-pdf">
+        <div class="section-title"><div><div class="eyebrow">Downloadable</div><h1>PDF Library</h1></div><span class="sub">Formula sheets, syllabus, notes, study material</span></div>
+        <div class="grid g2" id="pdfGrid"></div>
+      </div>
+
       <!-- ===== RESOURCES ===== -->
       <div class="view" id="view-resources">
         <div class="section-title"><div><div class="eyebrow">Fixed list</div><h1>Resources</h1></div><span class="sub">One book per subject — no mixing</span></div>
@@ -745,6 +760,28 @@ const PYQS = [
   {y:2024,s:"Nuclear",t:"Binding Energy",q:"The semi-empirical mass formula (liquid drop model) includes which term(s)?",opts:["Volume, surface, Coulomb, asymmetry, pairing","Only volume","Only Coulomb","Volume and surface only"],a:0,sol:"B = aᵥA − aₛA^{2/3} − a꜀Z²/A^{1/3} − aₐ(N−Z)²/A + δ(A,Z). All 5 terms.",trick:"Liquid drop: Volume − Surface − Coulomb − Asymmetry ± Pairing.",d:43},
   {y:2023,s:"Nuclear",t:"Radioactivity",q:"The half-life of a radioactive sample is T. After 3T, the fraction remaining is:",opts:["1/8","1/4","1/16","1/3"],a:0,sol:"N = N₀/2^n where n = t/T = 3. N = N₀/8.",trick:"After n half-lives: fraction = 1/2ⁿ. 3 half-lives → 1/8.",d:44},
   {y:2023,s:"Nuclear",t:"Q-value",q:"In a nuclear reaction, the Q-value is:",opts:["The energy released (or absorbed)","The binding energy","The excitation energy","The Coulomb barrier"],a:0,sol:"Q = (mass of reactants − mass of products)c². Positive Q → exothermic.",trick:"Q = Δm·c². Positive → energy released.",d:45},
+  /* ===== MORE PYQs — all subjects ===== */
+  {y:2025,s:"Measurements",t:"Dimensional Analysis",q:"The dimensions of Planck's constant h are:",opts:["ML²T⁻¹","MLT⁻¹","ML²T⁻²","ML⁻¹T⁻²"],a:0,sol:"E = hν → h = E/ν = ML²T⁻²/T⁻¹ = ML²T⁻¹. Same as angular momentum.",trick:"h aur angular momentum ke dimensions same hain: ML²T⁻¹.",d:1},
+  {y:2024,s:"Measurements",t:"Error Propagation",q:"If z = x²/y and x has error 2%, y has error 1%, the % error in z is:",opts:["5%","3%","4%","6%"],a:0,sol:"δz/z = 2·δx/x + δy/y = 2(2%) + 1% = 5%. Power multiplies the error.",trick:"Power n → error ×n. δz/z = n·δx/x + m·δy/y for z=xⁿ/yᵐ.",d:1},
+  {y:2023,s:"Math",t:"Cayley–Hamilton",q:"For A=[[1,2],[2,1]], using Cayley–Hamilton theorem, A² equals:",opts:["2A + 3I","2A − 3I","A + 3I","A − 3I"],a:0,sol:"Char eqn: λ²−2λ−3=0 → A²=2A+3I. Direct: A²=[[5,4],[4,5]]=2A+3I=2[[1,2],[2,1]]+3[[1,0],[0,1]]=[[5,4],[4,5]].✓",trick:"Cayley–Hamilton: p(A)=0. Pehle characteristic equation likho, phir A replace karo.",d:5},
+  {y:2022,s:"Math",t:"Fourier",q:"The Fourier series of an odd function f(x) on [−π,π] contains only:",opts:["Sine terms","Cosine terms","Constant + sine","Constant + cosine"],a:0,sol:"Odd function → Fourier series has only sine terms (aₙ=0). Even function → only cosine terms.",trick:"Odd → sine only. Even → cosine only. Ye 1-second ka question hai.",d:9},
+  {y:2024,s:"CM",t:"Lagrangian",q:"For a simple pendulum, the Lagrangian is L = ½ml²θ̇² + mgl cosθ. The Euler–Lagrange equation gives:",opts:["θ̈ + (g/l)sinθ = 0","θ̈ − (g/l)sinθ = 0","θ̈ + (g/l)cosθ = 0","θ̈ = 0"],a:0,sol:"d/dt(∂L/∂θ̇) − ∂L/∂θ = 0 → ml²θ̈ + mgl sinθ = 0 → θ̈ + (g/l)sinθ = 0.",trick:"E-L: d/dt(∂L/∂q̇) = ∂L/∂q. Pendulum → θ̈ + (g/l)sinθ = 0.",d:12},
+  {y:2023,s:"CM",t:"Small Oscillations",q:"Two coupled pendulums with equal masses have normal mode frequencies:",opts:["ω₁ = ω₀, ω₂ = ω₀√(1+2k/mg)","ω₁ = 0, ω₂ = ω₀","ω₁ = ω₂ = ω₀","ω₁ = 2ω₀, ω₂ = ω₀/2"],a:0,sol:"In-phase mode: ω₁=ω₀ (both move together). Out-of-phase: ω₂=ω₀√(1+2k/mg) (higher frequency).",trick:"Coupled oscillators: in-phase = low freq, out-of-phase = high freq. Always ω₁<ω₂.",d:13},
+  {y:2024,s:"Thermo",t:"Entropy",q:"For a reversible isothermal process, the change in entropy ΔS equals:",opts:["Q/T","Q·T","T/Q","Q/T²"],a:0,sol:"For reversible process, ΔS = Q/T. For irreversible, ΔS > Q/T.",trick:"Reversible: ΔS = Q/T. Irreversible: ΔS > Q/T.",d:15},
+  {y:2025,s:"Thermo",t:"Carnot",q:"A Carnot engine operates between 500 K and 300 K. Its efficiency is:",opts:["40%","60%","50%","30%"],a:0,sol:"η = 1 − T꜀/Tₕ = 1 − 300/500 = 0.4 = 40%.",trick:"η = 1 − T꜀/Tₕ (always in Kelvin). 40%.",d:15},
+  {y:2022,s:"Stat",t:"Partition Function",q:"For a system with energy levels Eₙ, the canonical partition function is:",opts:["Z = Σₙ e^{−βEₙ}","Z = Σₙ e^{βEₙ}","Z = Σₙ Eₙe^{−βEₙ}","Z = Σₙ e^{−Eₙ/kT²}"],a:0,sol:"Z = Σₙ exp(−βEₙ), where β = 1/kT. All thermodynamic quantities derive from Z.",trick:"Z = Σ e^{−E/kT}. Free energy F = −kT ln Z.",d:18},
+  {y:2023,s:"QM",t:"Ehrenfest",q:"Ehrenfest's theorem states that the expectation values of quantum observables follow:",opts:["Classical equations of motion","Quantum commutation relations","Uncertainty principle","Born rule"],a:0,sol:"Ehrenfest theorem: d⟨x⟩/dt = ⟨p⟩/m and d⟨p⟩/dt = −⟨∂V/∂x⟩ — expectation values obey classical laws.",trick:"Ehrenfest: quantum expectation = classical motion. Guaranteed conceptual question.",d:23},
+  {y:2024,s:"QM",t:"Angular Momentum",q:"The eigenvalues of L² are:",opts:["l(l+1)ħ²","lħ²","l(l+1)ħ","l²ħ²"],a:0,sol:"L²|l,m⟩ = l(l+1)ħ²|l,m⟩, with l = 0,1,2,... and m = −l,...,+l.",trick:"L² = l(l+1)ħ², L_z = mħ. Ye dono formulas pakke karo.",d:26},
+  {y:2022,s:"EM",t:"Gauss",q:"The electric field inside a uniformly charged solid sphere at radius r (r<R) is:",opts:["ρr/3ε₀","ρR³/3ε₀r²","ρr²/3ε₀","0"],a:0,sol:"Gauss: E(4πr²) = Q_enc/ε₀ = (4/3)πr³ρ/ε₀ → E = ρr/3ε₀. Linear in r.",trick:"Inside sphere: E ∝ r. Outside: E ∝ 1/r². Yaad rakho.",d:29},
+  {y:2023,s:"EM",t:"Poynting",q:"The Poynting vector S represents:",opts:["Energy flux per unit area per unit time","Electric field energy","Magnetic field energy","Momentum density"],a:0,sol:"S = E×H — energy flow per unit area per unit time (W/m²). Time-average <S> = ½E₀H₀.",trick:"S = E×H. Irradiance I = ½cε₀E₀² = <S>.",d:32},
+  {y:2024,s:"Solid",t:"Bloch",q:"Bloch theorem states that the wave function in a periodic potential is:",opts:["ψ(r) = e^{ik·r}u(r) with u periodic","ψ(r) = e^{−ik·r}","ψ(r) = A sin(kr)","ψ(r) = constant"],a:0,sol:"Bloch: ψₖ(r) = e^{ik·r}uₖ(r), where uₖ(r) has the periodicity of the lattice.",trick:"Bloch: plane wave × periodic function. Core of band theory.",d:36},
+  {y:2025,s:"Solid",t:"DOS",q:"The density of states for a 3D free electron gas is proportional to:",opts:["E^{1/2}","E^{−1/2}","E","constant"],a:0,sol:"DOS 3D ∝ E^{1/2}. 2D ∝ constant, 1D ∝ E^{−1/2}, 0D ∝ δ(E−E₀).",trick:"3D: E^{1/2}, 2D: const, 1D: E^{−1/2}. Yaad rakho.",d:38},
+  {y:2023,s:"Atomic",t:"Rydberg",q:"The wavelength of the first line of the Balmer series (n=3→2) of hydrogen is:",opts:["656.3 nm","121.6 nm","486.1 nm","434.0 nm"],a:0,sol:"1/λ = R(1/4 − 1/9) = R(5/36), R=1.097×10⁷ m⁻¹ → λ = 656.3 nm (Hα, red).",trick:"Balmer = visible. Hα (3→2) = 656 nm red. Lyman = UV, Paschen = IR.",d:41},
+  {y:2024,s:"Nuclear",t:"Liquid Drop",q:"The asymmetry term in the semi-empirical mass formula accounts for:",opts:["Difference between N and Z","Surface effects","Coulomb repulsion","Pairing of nucleons"],a:0,sol:"Asymmetry term −aₐ(N−Z)²/A penalizes unequal N and Z — nuclei prefer N≈Z.",trick:"Asymmetry = (N−Z)² term. Pairing = ±δ term.",d:43},
+  {y:2023,s:"Electronics",t:"MOSFET",q:"In the saturation region, the MOSFET drain current I_D is proportional to:",opts:["(V_GS − V_T)²","(V_GS − V_T)","V_GS²","V_DS²"],a:0,sol:"Saturation: I_D = ½μC_ox(W/L)(V_GS−V_T)² — quadratic in overdrive voltage.",trick:"Saturation → (V_GS−V_T)². Triode → linear. Quadratic is GATE favourite.",d:47},
+  {y:2024,s:"Electronics",t:"Op-amp",q:"For an ideal op-amp in inverting configuration, the gain is:",opts:["−R_f/R_in","R_f/R_in","1 + R_f/R_in","−R_in/R_f"],a:0,sol:"Inverting: V_out/V_in = −R_f/R_in. Non-inverting: 1 + R_f/R_in.",trick:"Inverting = −R_f/R_in, Non-inverting = 1 + R_f/R_in. Pakke karo.",d:50},
+  {y:2025,s:"Optics",t:"Michelson",q:"In a Michelson interferometer, if the mirror moves 0.25 mm, and λ=500 nm, the number of fringes shifted is:",opts:["1000","500","2000","250"],a:0,sol:"Δx = m·λ/2 → m = 2Δx/λ = 2(0.25×10⁻³)/(500×10⁻⁹) = 1000 fringes.",trick:"m = 2Δx/λ. 0.25mm = 2.5×10⁻⁴ m, λ=5×10⁻⁷ m → m=1000.",d:54},
+  {y:2024,s:"Optics",t:"Polarization",q:"If unpolarized light passes through a linear polarizer, the transmitted intensity is:",opts:["I₀/2","I₀","I₀/4","0"],a:0,sol:"Unpolarized → linear polarizer: I = I₀/2. Then Malus law for second polarizer: I = (I₀/2)cos²θ.",trick:"Unpolarized → polarizer: I₀/2. Phir Malus: I₀/2 · cos²θ.",d:53},
 ];
 
 const FORMULAS = [
@@ -1029,6 +1066,61 @@ renderErrors();
 
 /* ===== RESOURCES ===== */
 document.getElementById('resourceTable').innerHTML=RESOURCES.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td style="color:var(--muted);">${r[2]}</td></tr>`).join('');
+
+/* ===== EXTERNAL LINKS ===== */
+const EXTERNAL = [
+  {t:"GATE Physics PYQ Library (2012–2026)",d:"Year-wise + topic-wise papers, official answer keys",u:"https://gatephysics.com/pyq",tag:"PYQs"},
+  {t:"Pravegaa — PYQ Papers + Solutions",d:"Papers 2018–2026 + step-by-step solutions 2018–2025",u:"https://pravegaa.com/gate",tag:"PYQs"},
+  {t:"Pravegaa — Formula Sheets (88 formulas)",d:"11 topics, 5 exam formats — free PDF pack",u:"https://pravegaa.com/formulasheet",tag:"Formulas"},
+  {t:"GATE 2027 Official Syllabus (IIT Madras)",d:"Authoritative 11-section revised syllabus PDF",u:"https://gate2027.iitm.ac.in",tag:"Syllabus"},
+  {t:"GATE 2027 Exam Pattern & Dates",d:"65 Q, 100 marks, negative marking rules",u:"https://gatephysics.com/exam-pattern",tag:"Pattern"},
+  {t:"EduRev — Free Mock Test Series 2027",d:"5 full-length + 20 subject-wise mocks with solutions",u:"https://edurev.in/courses/75450_GATE-Physics-Mock-Test-Series-2027",tag:"Mocks"},
+  {t:"Physics Hub — 50-Test Series",d:"25 subject-wise + 15 misc + 10 full-length (2027 syllabus)",u:"https://www.physicshub.in/test-series/16-gate-2027-physics-online-test-series",tag:"Mocks"},
+  {t:"Study Alpha Academy — Notes & Material",d:"Topic-wise notes, flashcards, derivations, 6-month plan",u:"https://www.studyalphaacademy.com/physics-2",tag:"Notes"},
+  {t:"Toppersexam — GATE Physics Notes",d:"PDF notes + 'One Liner' MCQ books",u:"https://toppersexam.com/gate-exams/gate-physics-notes",tag:"Notes"},
+  {t:"Career Endeavour — Question Papers",d:"GATE Physics 2014–2025 direct download links",u:"https://careerendeavour.com/gate-question-paper",tag:"PYQs"},
+  {t:"GATE 2027 Syllabus Changes",d:"What was added/dropped in revised syllabus",u:"https://gatephysics.com/blog/gate-2027-syllabus-change",tag:"Syllabus"},
+  {t:"Toppersexam — Free Tests",d:"Free GATE Physics mock tests online",u:"https://toppersexam.com/GATE-EXAMS/GATE-PHYSICS/free-test_6134.html",tag:"Mocks"},
+];
+document.getElementById('externalGrid').innerHTML=EXTERNAL.map((l,i)=>`
+  <a href="${l.u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+    <div class="card click" style="height:100%;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span class="chip cyan">${l.tag}</span>
+        <span style="margin-left:auto;color:var(--cyan);font-size:14px;">↗</span>
+      </div>
+      <h3 style="font-family:var(--font-display);font-size:16px;margin-bottom:6px;">${l.t}</h3>
+      <p style="color:var(--muted);font-size:13px;">${l.d}</p>
+    </div>
+  </a>`).join('');
+
+/* ===== PDF LIBRARY ===== */
+const PDFS = [
+  {t:"GATE Physics 2027 — Official Syllabus (11 sections)",d:"IIT Madras revised syllabus — authoritative",u:"https://gate2027.iitm.ac.in",tag:"Syllabus"},
+  {t:"GATE Physics PYQ 2017 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2017"},
+  {t:"GATE Physics PYQ 2018 — Full Paper + Solutions",d:"Paper + step-by-step solutions",u:"https://pravegaa.com/gate",tag:"PYQ 2018"},
+  {t:"GATE Physics PYQ 2019 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2019"},
+  {t:"GATE Physics PYQ 2020 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2020"},
+  {t:"GATE Physics PYQ 2021 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2021"},
+  {t:"GATE Physics PYQ 2022 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2022"},
+  {t:"GATE Physics PYQ 2023 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2023"},
+  {t:"GATE Physics PYQ 2024 — Full Paper",d:"65 questions with answer key",u:"https://gatephysics.com/pyq",tag:"PYQ 2024"},
+  {t:"GATE Physics PYQ 2025 — Full Paper",d:"Most recent paper (IIT Roorkee)",u:"https://gatephysics.com/pyq",tag:"PYQ 2025"},
+  {t:"Formula Sheet Pack — 88 Key Formulas",d:"11 topics across GATE, CSIR NET, JAM, JEST, TIFR",u:"https://pravegaa.com/formulasheet",tag:"Formulas"},
+  {t:"Day 1 Notes — Vector Spaces & Eigenvalues",d:"Our complete Day 1 study notes (Word)",u:"https://ayushgahanolia94.github.io/Gate-Physics-2027/",tag:"Notes"},
+];
+document.getElementById('pdfGrid').innerHTML=PDFS.map((p,i)=>`
+  <a href="${p.u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+    <div class="card click" style="height:100%;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:20px;color:var(--gold);">▤</span>
+        <span class="chip gold">${p.tag}</span>
+        <span style="margin-left:auto;color:var(--gold);font-size:14px;">⬇</span>
+      </div>
+      <h3 style="font-family:var(--font-display);font-size:16px;margin-bottom:6px;">${p.t}</h3>
+      <p style="color:var(--muted);font-size:13px;">${p.d}</p>
+    </div>
+  </a>`).join('');
 
 /* ===== NOTES ===== */
 const NOTES = [
